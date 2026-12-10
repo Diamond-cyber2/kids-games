@@ -120,6 +120,24 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
 .swatches{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 16px}
 .swatch{width:48px;height:48px;padding:0;border:3px solid var(--ink);border-radius:50%;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
 .swatch.is-on{box-shadow:0 0 0 4px var(--yellow),0 4px 0 var(--ink)}
+/* online rooms */
+.online{margin:0 0 16px}
+.onbox{margin:0 0 14px;padding:14px 16px;border:3px dashed var(--ink);border-radius:22px;background:#f3efff}
+.onhint{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--muted)}
+.onrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.onbigcode{display:grid;place-items:center;margin:0 0 10px;padding:8px;border:4px solid var(--ink);border-radius:20px;background:#fff;font-size:38px;font-weight:800;letter-spacing:.2em;direction:ltr;line-height:1.2}
+.oncode{min-height:52px;width:140px;padding:0 12px;border:3px solid var(--ink);border-radius:16px;font-family:var(--font);font-size:26px;font-weight:800;letter-spacing:.18em;text-align:center;text-transform:uppercase;direction:ltr;color:var(--ink)}
+.onback{margin-top:10px;padding:0;border:0;background:none;color:var(--muted);font-family:var(--font);font-size:13px;font-weight:800;text-decoration:underline;cursor:pointer}
+.onlinebar{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 14px;border:3px solid var(--ink);border-radius:999px;background:#e4fbe8;font-size:13px;font-weight:800}
+.onlinebar.is-off{background:#ffe9ec}
+.ondot{flex:0 0 auto;width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;background:#c9c3d8}
+.ondot.is-on{background:#3fbf5f}
+.onwho{flex:1;line-height:1.35}
+.onlinebar .onback{margin:0;color:#1f7a3d}
+.onlinebar.is-off .onback{color:#a1121f}
+.padbtn.is-locked{opacity:.3;box-shadow:0 2px 0 var(--ink);cursor:default}
+.onnote{margin:0;font-size:13px;font-weight:700;color:var(--muted)}
+
 /* shared */
 .result{display:flex;flex-direction:column;gap:4px;margin:0 0 16px;padding:14px 16px;border:3px solid var(--ink);border-radius:20px;background:#e4fbe8;font-size:15px;font-weight:700}
 .result span{font-size:13px;font-weight:400;color:var(--muted)}
@@ -145,7 +163,8 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
 
 <section id="view-memory" hidden>
 <h2>لعبة الذاكرة 🃏</h2>
-<p class="note">دوس على كرتين. لو الشكلين زي بعض بيفضلوا مكشوفين، ولو مختلفين بيرجعوا يتقلبوا. حاول تخلص بأقل عدد حركات.</p>
+<p class="note">دوس على كرتين. لو الشكلين زي بعض بيفضلوا مكشوفين، ولو مختلفين بيرجعوا يتقلبوا. حاول تخلص بأقل عدد حركات. وينفع تلعبوها اتنين على تليفونين بكود غرفة.</p>
+<div class="online" id="on-memory"></div>
 <div class="stats"><span class="stat">الحركات: <b id="mem-moves">0</b></span><span class="stat">لقطت: <b id="mem-found">0</b> من <b>8</b></span></div>
 <div class="memory" id="mem-board"></div>
 <div class="result" id="mem-result" hidden><b id="mem-result-title"></b><span>لو عايز تبقى أسرع، جرّب تحفظ مكان الكروت.</span></div>
@@ -165,8 +184,9 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
 
 <section id="view-xo" hidden>
 <h2>إكس أو ⭕</h2>
-<p class="note">إنت بعلامة الإكس الوردي والكمبيوتر بالدايرة الزرقا. أول واحد يعمل ثلاثة في صف واحد (أفقي أو رأسي أو مايل) يكسب.</p>
-<div class="stats"><span class="stat">إنت: <b id="xo-you">0</b></span><span class="stat">الكمبيوتر: <b id="xo-cpu">0</b></span><span class="stat">تعادل: <b id="xo-draw">0</b></span></div>
+<p class="note">إنت بعلامة الإكس الوردي والكمبيوتر بالدايرة الزرقا. أول واحد يعمل ثلاثة في صف واحد (أفقي أو رأسي أو مايل) يكسب. وينفع تلعب ضد صاحبك على تليفونين بكود غرفة.</p>
+<div class="online" id="on-xo"></div>
+<div class="stats"><span class="stat"><span id="xo-label-you">إنت</span>: <b id="xo-you">0</b></span><span class="stat"><span id="xo-label-rival">الكمبيوتر</span>: <b id="xo-cpu">0</b></span><span class="stat">تعادل: <b id="xo-draw">0</b></span></div>
 <p class="turn" id="xo-status">دورك: إنت الإكس</p>
 <div class="xo" id="xo-board"></div>
 <div class="controls"><button type="button" class="btn btn-primary" id="xo-restart">جولة جديدة</button></div>
@@ -197,7 +217,8 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
 
 <section id="view-maze" hidden>
 <h2>المتاهة التعاونية 🤝</h2>
-<p class="note">اتنين بيلعبوا مع بعض على نفس الجهاز: لاعب ١ بيمسك ⬆️ و⬇️، ولاعب ٢ بيمسك ⬅️ و➡️. مفيش واحد فيهم يقدر يوصل الفار للجبنة لوحده، فلازم تساعدوا بعض. كل مستوى بيبقى أكبر شوية.</p>
+<p class="note">اتنين بيلعبوا مع بعض على نفس الجهاز: لاعب ١ بيمسك ⬆️ و⬇️، ولاعب ٢ بيمسك ⬅️ و➡️. مفيش واحد فيهم يقدر يوصل الفار للجبنة لوحده، فلازم تساعدوا بعض. كل مستوى بيبقى أكبر شوية. وينفع تلعبوها من تليفونين بكود غرفة، وكل تليفون بياخد ناحية واحدة.</p>
+<div class="online" id="on-maze"></div>
 <div class="stats"><span class="stat">المستوى: <b id="maze-level">1</b></span><span class="stat">أعلى مستوى: <b id="maze-best">1</b></span></div>
 <div class="players"><span class="pl pl1">لاعب ١: فوق وتحت</span><span class="pl pl2">لاعب ٢: يمين وشمال</span></div>
 <div class="maze" id="maze-board"></div>
@@ -245,9 +266,10 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
 <a class="btn btn-secondary" href="#/">رجوع للمكتبة</a>
 </section>
 
-<p class="closing">اتعملت ١٠ ديسمبر ٢٠٢٦. مفيش أي حاجة بتتحفظ ولا بتتبعت من الصفحة دي.</p>
+<p class="closing">اتعملت ١٠ ديسمبر ٢٠٢٦. مفيش أي حاجة عنكم بتتحفظ. لما تلعبوا أونلاين، حركات اللعب بس هي اللي بتمرّ على سيرفر عام للتوصيل بين التليفونين، ومفيش أي اسم ولا رقم ولا أي حاجة عن اللاعبين بتتبعت.</p>
 </main>
 </div>
+<script src="room.js"></script>
 <script>
 (function () {
   'use strict';
@@ -255,12 +277,12 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
   var best = {};
 
   var GAMES = [
-    { id: 'memory', icon: '🃏', color: '#ffe680', name: 'لعبة الذاكرة', age: 'من ٤ سنين', detail: 'اقلّب كرتين في المرة، ولو الشكلين زي بعض خدهم.', bestLabel: 'أقل عدد حركات' },
+    { id: 'memory', icon: '🃏', color: '#ffe680', name: 'لعبة الذاكرة', age: 'من ٤ سنين', detail: 'اقلّب كرتين في المرة، ولو الشكلين زي بعض خدهم. لوحدك أو مع صاحبك على تليفونين.', bestLabel: 'أقل عدد حركات' },
     { id: 'mole', icon: '🐹', color: '#ffd6a5', name: 'اضرب الخلد', age: 'من ٥ سنين', detail: 'الخلد بيطلع من مكان مختلف كل شوية. دوس عليه قبل ما يختفي.', bestLabel: 'أحسن نتيجة' },
-    { id: 'xo', icon: '⭕', color: '#cdeaff', name: 'إكس أو', age: 'من ٦ سنين', detail: 'ثلاثة في صف واحد تكسب. الكمبيوتر بيلعب معاك.', bestLabel: 'أحسن نتيجة' },
+    { id: 'xo', icon: '⭕', color: '#cdeaff', name: 'إكس أو', age: 'من ٦ سنين', detail: 'ثلاثة في صف واحد تكسب. الكمبيوتر بيلعب معاك، أو صاحبك على تليفون تاني.', bestLabel: 'أحسن نتيجة' },
     { id: 'math', icon: '➕', color: '#d9f99d', name: 'الحساب السريع', age: 'من ٦ سنين', detail: 'جمع وطرح بأرقام صغيرة، واختار الإجابة الصح قبل الوقت ما يخلص.', bestLabel: 'أحسن نتيجة' },
     { id: 'colors', icon: '🎈', color: '#ffc2d1', name: 'صيّاد الألوان', age: 'من ٣ سنين', detail: 'اللون اللي فوق هو المطلوب. دوس على البالونات اللي بلونه.', bestLabel: 'أحسن نتيجة' },
-    { id: 'maze', icon: '🤝', color: '#cdb4ff', name: 'المتاهة التعاونية', age: 'من ٥ سنين', detail: 'لعبة لاتنين على نفس الجهاز: واحد بيحرك فوق وتحت والتاني يمين وشمال.', bestLabel: 'أعلى مستوى' },
+    { id: 'maze', icon: '🤝', color: '#cdb4ff', name: 'المتاهة التعاونية', age: 'من ٥ سنين', detail: 'لعبة لاتنين: على نفس الجهاز أو على تليفونين بكود غرفة. واحد بيحرك فوق وتحت والتاني يمين وشمال.', bestLabel: 'أعلى مستوى' },
     { id: 'letters', icon: '🔤', color: '#a8f0e0', name: 'حرف وكلمة', age: 'من ٥ سنين', detail: 'حرف كبير فوق وتلات صور. دوس على الصورة اللي اسمها يبدأ بالحرف.', bestLabel: 'أحسن نتيجة' },
     { id: 'paint', icon: '🎨', color: '#ffd6e8', name: 'لوّن الفراشة', age: 'من ٣ سنين', detail: 'اختار لون ودوس على أي جزء في الصورة عشان يتلوّن.', bestLabel: '' }
   ];
@@ -305,6 +327,7 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
     for (var name in VIEWS) { $(VIEWS[name]).hidden = VIEWS[name] !== VIEWS[key]; }
     window.scrollTo(0, 0);
     if (key === 'maze') mazeFocus();
+    onUpdate();
   }
   window.addEventListener('hashchange', route);
 
@@ -321,6 +344,7 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
     return shuffle(cards);
   }
   function renderMem() {
+    if (ON.phase === 'live' && ON.game === 'memory') { onMemRender(); return; }
     var html = '', matchedCount = 0;
     for (var i = 0; i < deck.length; i++) {
       var c = deck[i];
@@ -335,6 +359,7 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
     $('mem-found').textContent = matchedCount / 2;
     $('mem-result').hidden = !memDone;
     if (memDone) $('mem-result-title').textContent = 'برافو! خلصت اللعبة في ' + moves + ' حركة';
+    $('mem-reset').textContent = 'ابدأ من جديد';
   }
   function memReset() {
     if (memTimer !== null) { window.clearTimeout(memTimer); memTimer = null; }
@@ -369,9 +394,19 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
   }
   $('mem-board').addEventListener('click', function (e) {
     var btn = e.target.closest('button[data-key]');
-    if (btn) flip(Number(btn.getAttribute('data-key')));
+    if (!btn) { return; }
+    var key = Number(btn.getAttribute('data-key'));
+    if (ON.phase === 'live' && ON.game === 'memory') { onMemTap(key); return; }
+    flip(key);
   });
-  $('mem-reset').addEventListener('click', memReset);
+  $('mem-reset').addEventListener('click', function () {
+    if (ON.phase === 'live' && ON.game === 'memory') {
+      if (ON.role === 'host') { ON.state = onNewMem(); onSendState(); onRender(); }
+      else if (ON.room) { ON.room.send({ t: 'act', g: 'memory', a: { restart: true } }); }
+      return;
+    }
+    memReset();
+  });
 
   /* ---------------- whack a mole ---------------- */
   var HOLES = 9, molePhase = 'idle', moleScore = 0, moleTime = 30, moleAt = null, molePop = null, moleTick = null;
@@ -447,6 +482,7 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
   function xSvg() { return '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M10 10l20 20M30 10L10 30" stroke="#ff5d8f" stroke-width="6" stroke-linecap="round" fill="none"/></svg>'; }
   function oSvg() { return '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#3fa9f5" stroke-width="6"/></svg>'; }
   function renderXo() {
+    if (ON.phase === 'live' && ON.game === 'xo') { onXoRender(); return; }
     var line = winLine(board), full = board.every(function (c) { return c !== null; });
     var over = Boolean(line) || full, html = '';
     for (var i = 0; i < 9; i++) {
@@ -459,6 +495,8 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
     $('xo-you').textContent = tally.you;
     $('xo-cpu').textContent = tally.cpu;
     $('xo-draw').textContent = tally.draw;
+    $('xo-label-you').textContent = 'إنت';
+    $('xo-label-rival').textContent = 'الكمبيوتر';
     $('xo-status').textContent = line ? (board[line[0]] === 'X' ? 'كسبت الجولة! 🎉' : 'الكمبيوتر كسب المرة دي') : full ? 'تعادل' : turn === 'you' ? 'دورك: إنت الإكس' : 'الكمبيوتر بيلعب…';
     if (over && !xoCounted) {
       xoCounted = true;
@@ -473,6 +511,7 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
     var btn = e.target.closest('button[data-cell]');
     if (!btn) return;
     var i = Number(btn.getAttribute('data-cell'));
+    if (ON.phase === 'live' && ON.game === 'xo') { onXoTap(i); return; }
     if (turn !== 'you' || board[i] || winLine(board)) return;
     board[i] = 'X';
     turn = 'cpu';
@@ -486,6 +525,11 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
     }, 420);
   });
   $('xo-restart').addEventListener('click', function () {
+    if (ON.phase === 'live' && ON.game === 'xo') {
+      if (ON.role === 'host') { onXoNewRound(); onSendState(); onRender(); }
+      else if (ON.room) { ON.room.send({ t: 'act', g: 'xo', a: { newRound: true } }); }
+      return;
+    }
     board = [null, null, null, null, null, null, null, null, null];
     turn = 'you'; xoCounted = false;
     renderXo();
@@ -639,6 +683,7 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
     return list;
   }
   function renderMaze() {
+    if (ON.phase === 'live' && ON.game === 'maze') { onMazeRender(); return; }
     var html = '', total = maze.n * maze.n, goal = total - 1;
     for (var i = 0; i < total; i++) {
       var c = maze.cells[i];
@@ -652,6 +697,7 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
     boardEl.innerHTML = html;
     $('maze-level').textContent = maze.level;
     $('maze-best').textContent = maze.best;
+    onMazePadSync();
   }
   function newMaze(level) {
     maze.level = level;
@@ -682,16 +728,23 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
   }
   $('maze-pad').addEventListener('click', function (e) {
     var btn = e.target.closest('button[data-dir]');
-    if (btn) moveMaze(btn.getAttribute('data-dir'));
+    if (!btn) { return; }
+    var dir = btn.getAttribute('data-dir');
+    if (ON.phase === 'live' && ON.game === 'maze') { onMazeTap(dir); return; }
+    moveMaze(dir);
   });
   $('maze-reset').addEventListener('click', function () {
     $('maze-result').hidden = true;
+    if (ON.phase === 'live' && ON.game === 'maze') {
+      if (ON.role === 'host' && ON.state) { ON.state = onNewMaze(ON.state.lvl, ON.state.best); onSendState(); onRender(); }
+      return;
+    }
     newMaze(maze.level);
   });
   document.addEventListener('keydown', function (e) {
     if (VIEWS[(location.hash || '').replace(/^#\/?/, '').replace(/\/$/, '')] !== 'view-maze') return;
     var keyMap = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
-    if (keyMap[e.key]) { e.preventDefault(); moveMaze(keyMap[e.key]); }
+    if (keyMap[e.key]) { e.preventDefault(); if (ON.phase === 'live' && ON.game === 'maze') { onMazeTap(keyMap[e.key]); } else { moveMaze(keyMap[e.key]); } }
   });
 
   /* ---------------- letter and word ---------------- */
@@ -799,6 +852,463 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
     var regions = document.querySelectorAll('.paint-region');
     for (var i = 0; i < regions.length; i++) regions[i].style.fill = '';
   });
+
+  /* ---------------- online play (two phones, room code) ---------------- */
+  var ON = { room: null, game: null, role: null, phase: 'idle', peer: false, code: '', note: '', turnText: '', state: null, memTimer: null };
+
+  function onPanel(game) {
+    if (ON.game !== game || ON.phase === 'idle') {
+      return '<button type="button" class="btn btn-secondary" data-on="open" data-game="' + game + '">العب مع صاحبك على تليفونين 📱</button>';
+    }
+    if (ON.phase === 'choose') {
+      return '<div class="onbox"><p class="onhint">واحد فيكم يعمل غرفة ويطلع كود من ٤ حروف، والتاني يكتب نفس الكود.</p>' +
+        '<div class="onrow"><button type="button" class="btn btn-primary" data-on="create" data-game="' + game + '">اعمل غرفة</button>' +
+        '<button type="button" class="btn btn-secondary" data-on="join" data-game="' + game + '">ادخل بكود</button></div>' +
+        '<button type="button" class="onback" data-on="leave" data-game="' + game + '">إلغاء</button></div>';
+    }
+    if (ON.phase === 'entry') {
+      return '<div class="onbox"><p class="onhint">اكتب الكود اللي صاحبك بعته.</p>' +
+        '<div class="onrow"><input class="oncode" id="on-code-input" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" aria-label="كود الغرفة">' +
+        '<button type="button" class="btn btn-primary" data-on="go" data-game="' + game + '">ادخل</button></div>' +
+        '<button type="button" class="onback" data-on="leave" data-game="' + game + '">إلغاء</button></div>';
+    }
+    if (ON.phase === 'connecting') {
+      return '<div class="onbox"><p class="onhint">بندوّر على الغرفة…</p>' +
+        '<button type="button" class="onback" data-on="leave" data-game="' + game + '">إلغاء</button></div>';
+    }
+    if (ON.phase === 'waiting') {
+      return '<div class="onbox"><p class="onhint">الكود بتاعك:</p><div class="onbigcode">' + ON.code + '</div>' +
+        '<p class="onhint">ابعته لصاحبك، وأول ما يكتبه اللعب بيبدأ لوحده.</p>' +
+        '<div class="onrow"><button type="button" class="btn btn-primary" data-on="share" data-game="' + game + '">ابعته</button>' +
+        '<button type="button" class="btn btn-secondary" data-on="leave" data-game="' + game + '">اقفل الغرفة</button></div></div>';
+    }
+    if (ON.phase === 'error') {
+      return '<div class="onbox"><p class="onhint">' + (ON.note || 'حصلت مشكلة.') + '</p>' +
+        '<div class="onrow"><button type="button" class="btn btn-primary" data-on="open" data-game="' + game + '">جرّب تاني</button>' +
+        '<button type="button" class="btn btn-secondary" data-on="leave" data-game="' + game + '">إلغاء</button></div></div>';
+    }
+    /* live */
+    var who = ON.role === 'host' ? 'إنت صاحب الغرفة' : 'إنت اللي دخلت';
+    var peerTxt = ON.peer ? 'صاحبك معاك ✓' : 'مستني صاحبك…';
+    return '<div class="onlinebar' + (ON.peer ? '' : ' is-off') + '"><span class="ondot' + (ON.peer ? ' is-on' : '') + '"></span>' +
+      '<span class="onwho">' + who + ' · كود ' + ON.code + ' · ' + peerTxt + '</span>' +
+      '<button type="button" class="onback" data-on="leave" data-game="' + game + '">اطلع</button></div>' +
+      (ON.turnText ? '<p class="onnote">' + ON.turnText + '</p>' : '') +
+      (ON.note ? '<p class="onnote">' + ON.note + '</p>' : '');
+  }
+
+  function onUpdate() {
+    for (var i = 0; i < ON_GAME_IDS.length; i++) {
+      var id = ON_GAME_IDS[i], box = $('on-' + id);
+      if (box) { box.innerHTML = onPanel(id); }
+    }
+  }
+  var ON_GAME_IDS = ['memory', 'xo', 'maze'];
+
+  function onReset() {
+    if (ON.room) { try { ON.room.close(); } catch (e) {} }
+    if (ON.memTimer) { window.clearTimeout(ON.memTimer); ON.memTimer = null; }
+    ON.room = null; ON.state = null; ON.phase = 'idle'; ON.game = null; ON.role = null; ON.peer = false; ON.code = ''; ON.note = ''; ON.turnText = '';
+  }
+
+  function onLeave() {
+    if (ON.room) { ON.room.send({ t: 'bye' }); }
+    onReset();
+    onUpdate();
+    route();
+  }
+
+  function onFail(text) {
+    onReset();
+    ON.phase = 'error'; ON.note = text; ON.game = onFail.game || null;
+    onUpdate();
+  }
+
+  function onCreate(game) {
+    ON.game = game; ON.role = 'host'; ON.phase = 'connecting'; ON.note = ''; ON.peer = false;
+    onUpdate();
+    var room = new window.KGRoom.Room();
+    ON.room = room;
+    room.onPeer = function (online) {
+      ON.peer = online;
+      if (!online && ON.state) { ON.note = 'صاحبك فصل، مستنيينه يرجع.'; }
+      if (online) { ON.note = ''; }
+      onUpdate();
+    };
+    room.onMessage = function (msg) { onHostMessage(game, msg); };
+    room.onDrop = function () { onRelayDrop(); };
+    room.create().then(function (r) {
+      if (ON.room !== room) { return; }
+      ON.code = r.code; ON.phase = 'waiting'; onUpdate();
+    }).catch(function () {
+      if (ON.room !== room) { return; }
+      onFail('مش قادر أوصل بالسيرفر. اتأكد من النت وجرّب تاني.');
+    });
+  }
+
+  function onJoin(game) {
+    var input = $('on-code-input');
+    var code = (input && input.value ? input.value : '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+    if (code.length !== 4) {
+      ON.phase = 'entry'; ON.note = 'الكود ٤ حروف.'; onUpdate(); return;
+    }
+    ON.game = game; ON.role = 'guest'; ON.code = code; ON.phase = 'connecting'; ON.note = ''; ON.peer = false;
+    onUpdate();
+    var room = new window.KGRoom.Room();
+    ON.room = room;
+    room.onPeer = function (online) {
+      ON.peer = online;
+      if (!online && ON.phase === 'live') { ON.note = 'صاحبك فصل، مستنيينه يرجع.'; }
+      onUpdate();
+    };
+    room.onMessage = function (msg) { onGuestMessage(game, msg); };
+    room.onDrop = function () { onRelayDrop(); };
+    room.join(code).then(function () {
+      if (ON.room !== room) { return; }
+    }).catch(function () {
+      if (ON.room !== room) { return; }
+      onFail('مفيش غرفة بالكود ده. اتأكد من الكود وجرّب تاني.');
+    });
+  }
+
+  function onRelayDrop() {
+    if (!ON.room) { return; }
+    ON.note = 'الاتصال قطع، بنحاول نرجع…';
+    onUpdate();
+    var room = ON.room, game = ON.game, role = ON.role, code = ON.code;
+    window.setTimeout(function () {
+      if (ON.room !== room) { return; }
+      var again = new window.KGRoom.Room();
+      ON.room = again;
+      again.onPeer = room.onPeer;
+      again.onMessage = room.onMessage;
+      again.onDrop = function () { onRelayDrop(); };
+      var open = role === 'host' ? again.create() : again.join(code);
+      open.then(function () {
+        if (ON.room !== again) { return; }
+        ON.note = '';
+        if (role === 'host' && ON.state) { again.send({ t: 'state', g: game, s: ON.state }); }
+        onUpdate();
+      }).catch(function () {
+        if (ON.room !== again) { return; }
+        onFail('الاتصال بالسيرفر وقف. اقفل الغرفة وابدأوا من جديد.');
+      });
+    }, 1500);
+  }
+
+  function onShare() {
+    var link = 'https://diamond-cyber2.github.io/kids-games/#/' + ON.game;
+    var text = 'تعالى نلعب سوا! كود الغرفة: ' + ON.code + '\n' + link;
+    if (navigator.share) { navigator.share({ text: text }).catch(function () {}); return; }
+    ON.note = 'الكود: ' + ON.code + ' — ابعت الكود لصاحبك.';
+    onUpdate();
+  }
+
+  function onHostMessage(game, msg) {
+    if (msg.t === 'join') {
+      if (!ON.state) { onHostStart(game); }
+      if (ON.state) { ON.room.send({ t: 'state', g: game, s: ON.state }); }
+      return;
+    }
+    if (msg.t === 'act') {
+      if (msg.g !== game) { return; }
+      onHostAct(game, msg.a || {});
+      return;
+    }
+    if (msg.t === 'bye') { ON.peer = false; ON.note = 'صاحبك خرج من الغرفة.'; onUpdate(); }
+  }
+
+  function onGuestMessage(game, msg) {
+    if (msg.t === 'state') {
+      if (msg.g !== game) {
+        onFail('الغرفة دي معمولة للعبة تانية.'); return;
+      }
+      ON.state = msg.s; ON.phase = 'live'; ON.peer = true; ON.note = '';
+      onRender(); return;
+    }
+    if (msg.t === 'bye') { ON.phase = 'error'; ON.note = 'صاحب الغرفة خرج.'; onUpdate(); }
+  }
+
+  function onSendState() {
+    if (ON.room && ON.state) { ON.room.send({ t: 'state', g: ON.game, s: ON.state }); }
+  }
+
+  function onRender() {
+    if (ON.phase !== 'live' || !ON.state) { return; }
+    if (ON.game === 'maze') { onMazeRender(); }
+    else if (ON.game === 'xo') { onXoRender(); }
+    else if (ON.game === 'memory') { onMemRender(); }
+    onUpdate();
+  }
+
+  function onHostStart(game) {
+    if (game === 'maze') { ON.state = onNewMaze(1, 1); }
+    else if (game === 'xo') { ON.state = { b: '.........', turn: 'X', s: { X: 0, O: 0, d: 0 }, over: '' }; }
+    else if (game === 'memory') { ON.state = onNewMem(); }
+    ON.phase = 'live'; ON.note = '';
+    onSendState();
+    onRender();
+  }
+
+  function onHostAct(game, a) {
+    if (game === 'maze') {
+      if (a.d) { onMazeStep(a.d); }
+    } else if (game === 'xo') {
+      if (a.c !== undefined && a.c !== null) { onXoPlay('O', Number(a.c)); }
+      if (a.newRound) { onXoNewRound(); }
+    } else if (game === 'memory') {
+      if (a.k !== undefined && a.k !== null) { onMemFlip('O', Number(a.k)); }
+      if (a.restart) { ON.state = onNewMem(); }
+    }
+    onSendState();
+    onRender();
+  }
+
+  /* --- shared wall encoding --- */
+  function onEncodeWalls(cells) {
+    var s = '';
+    for (var i = 0; i < cells.length; i++) {
+      var c = cells[i];
+      s += ((c.n ? 8 : 0) | (c.e ? 4 : 0) | (c.s ? 2 : 0) | (c.w ? 1 : 0)).toString(16);
+    }
+    return s;
+  }
+  function onDecodeWalls(s) {
+    var cells = [];
+    for (var i = 0; i < s.length; i++) {
+      var v = parseInt(s.charAt(i), 16);
+      cells.push({ n: Boolean(v & 8), e: Boolean(v & 4), s: Boolean(v & 2), w: Boolean(v & 1) });
+    }
+    return cells;
+  }
+
+  /* --- maze --- */
+  function onNewMaze(level, best) {
+    var n = Math.min(5 + Math.floor((level - 1) / 1), 8);
+    return { lvl: level, n: n, walls: onEncodeWalls(genMaze(n)), pos: 0, best: best || level };
+  }
+
+  function onMazeStep(dir) {
+    var st = ON.state;
+    if (!st) { return false; }
+    var map = { up: ['n', -st.n], down: ['s', st.n], left: ['w', -1], right: ['e', 1] };
+    var step = map[dir];
+    if (!step) { return false; }
+    var cells = onDecodeWalls(st.walls);
+    if (cells[st.pos][step[0]]) { return false; }
+    var next = st.pos + step[1];
+    if (next < 0 || next >= cells.length) { return false; }
+    st.pos = next;
+    if (st.pos === cells.length - 1) {
+      var cleared = st.lvl;
+      if (cleared + 1 > st.best) { st.best = cleared + 1; }
+      var fresh = onNewMaze(cleared + 1, st.best);
+      ON.state = fresh;
+      ON.note = 'برافو! خلصتوا المستوى ' + cleared + ' 🎉';
+      return true;
+    }
+    ON.note = '';
+    return true;
+  }
+
+  function onMazeTap(dir) {
+    if (ON.phase !== 'live') { return; }
+    var host = ON.role === 'host';
+    var mine = host ? (dir === 'up' || dir === 'down') : (dir === 'left' || dir === 'right');
+    if (!mine) { return; }
+    if (host) { onMazeStep(dir); onSendState(); onRender(); }
+    else { ON.room.send({ t: 'act', g: 'maze', a: { d: dir } }); }
+  }
+
+  function onMazeRender() {
+    var st = ON.state;
+    if (!st) { return; }
+    var cells = onDecodeWalls(st.walls), total = cells.length, goal = total - 1, html = '';
+    for (var i = 0; i < total; i++) {
+      var c = cells[i];
+      var style = 'border-top-width:' + (c.n ? 4 : 0) + 'px;border-right-width:' + (c.e ? 4 : 0) +
+        'px;border-bottom-width:' + (c.s ? 4 : 0) + 'px;border-left-width:' + (c.w ? 4 : 0) + 'px;';
+      var mark = i === st.pos ? '🐭' : i === goal ? '🧀' : '';
+      html += '<div class="mcell" style="' + style + '">' + mark + '</div>';
+    }
+    var boardEl = $('maze-board');
+    boardEl.style.gridTemplateColumns = 'repeat(' + st.n + ', minmax(0, 1fr))';
+    boardEl.innerHTML = html;
+    $('maze-level').textContent = st.lvl;
+    $('maze-best').textContent = st.best;
+    $('maze-result').hidden = !ON.note;
+    if (ON.note) { $('maze-result-title').textContent = ON.note; }
+    ON.turnText = ON.role === 'host' ? 'إنت مسؤول عن ⬆️⬇️ وصاحبك عن ⬅️➡️' : 'إنت مسؤول عن ⬅️➡️ وصاحبك عن ⬆️⬇️';
+    onMazePadSync();
+  }
+
+  function onMazePadSync() {
+    var live = ON.phase === 'live' && ON.game === 'maze';
+    var host = ON.role === 'host';
+    var btns = document.querySelectorAll('#maze-pad .padbtn');
+    for (var i = 0; i < btns.length; i++) {
+      var dir = btns[i].getAttribute('data-dir');
+      var mine = !live || (host ? (dir === 'up' || dir === 'down') : (dir === 'left' || dir === 'right'));
+      btns[i].disabled = !mine;
+      btns[i].classList.toggle('is-locked', !mine);
+    }
+  }
+
+  /* --- tic tac toe --- */
+  function onXoTap(cell) {
+    if (ON.phase !== 'live') { return; }
+    var st = ON.state;
+    if (!st || st.over) { return; }
+    var mine = ON.role === 'host' ? 'X' : 'O';
+    if (st.turn !== mine) { ON.note = 'دور صاحبك.'; onUpdate(); return; }
+    if (st.b.charAt(cell) !== '.') { return; }
+    if (ON.role === 'host') { onXoPlay('X', cell); onSendState(); onRender(); }
+    else { ON.room.send({ t: 'act', g: 'xo', a: { c: cell } }); }
+  }
+
+  function onXoPlay(mark, cell) {
+    var st = ON.state;
+    if (!st || st.over || st.turn !== mark) { return; }
+    if (cell < 0 || cell > 8 || st.b.charAt(cell) !== '.') { return; }
+    var arr = st.b.split('');
+    arr[cell] = mark;
+    st.b = arr.join('');
+    var line = winLine(arr.map(function (v) { return v === '.' ? null : v; }));
+    if (line) {
+      st.over = mark;
+      st.s[mark] = (st.s[mark] || 0) + 1;
+      ON.note = mark === 'X' ? 'إكس كسب الجولة 🎉' : 'الدايرة كسبت الجولة 🎉';
+    } else if (st.b.indexOf('.') === -1) {
+      st.over = 'd';
+      st.s.d = (st.s.d || 0) + 1;
+      ON.note = 'تعادل.';
+    } else {
+      st.turn = mark === 'X' ? 'O' : 'X';
+      ON.note = '';
+    }
+  }
+
+  function onXoNewRound() {
+    var st = ON.state;
+    if (!st) { return; }
+    ON.state = { b: '.........', turn: 'X', s: st.s, over: '' };
+    ON.note = '';
+  }
+
+  function onXoRender() {
+    var st = ON.state;
+    if (!st) { return; }
+    var cells = st.b.split('');
+    var line = winLine(cells.map(function (v) { return v === '.' ? null : v; }));
+    var html = '';
+    for (var i = 0; i < 9; i++) {
+      var v = cells[i], inLine = line && line.indexOf(i) !== -1;
+      var label = v === 'X' ? 'إكس' : v === 'O' ? 'دايرة' : 'مربع ' + (i + 1) + ' فاضي';
+      html += '<button type="button" class="xocell' + (inLine ? ' is-win' : '') + '" data-cell="' + i + '" aria-label="' + label + '"' +
+        (st.over || v !== '.' ? ' disabled' : '') + '>' + (v === 'X' ? xSvg() : v === 'O' ? oSvg() : '') + '</button>';
+    }
+    $('xo-board').innerHTML = html;
+    $('xo-you').textContent = st.s.X || 0;
+    $('xo-cpu').textContent = st.s.O || 0;
+    $('xo-draw').textContent = st.s.d || 0;
+    var mine = ON.role === 'host' ? 'X' : 'O';
+    $('xo-label-you').textContent = 'إنت';
+    $('xo-label-rival').textContent = 'صاحبك';
+    ON.turnText = '';
+    $('xo-status').textContent = st.over === 'd' ? 'تعادل' : st.over ? (st.over === mine ? 'كسبتوا الجولة! 🎉' : 'صاحبك كسب الجولة') :
+      (st.turn === mine ? 'دورك: إنت ' + (mine === 'X' ? 'الإكس' : 'الدايرة') : 'دور صاحبك…');
+    $('xo-restart').textContent = st.over ? 'جولة جديدة' : 'ابدأوا جولة جديدة';
+  }
+
+  /* --- memory --- */
+  function onNewMem() {
+    var f = [];
+    for (var i = 0; i < FACES.length; i++) { f.push(i); f.push(i); }
+    f = shuffle(f);
+    var m = [];
+    for (var j = 0; j < f.length; j++) { m.push(0); }
+    return { f: f, m: m, o: [], mv: 0, turn: 'X', done: false };
+  }
+
+  function onMemTap(key) {
+    if (ON.phase !== 'live') { return; }
+    var st = ON.state;
+    if (!st || st.done) { return; }
+    var mine = ON.role === 'host' ? 'X' : 'O';
+    if (st.turn !== mine) { ON.note = 'دور صاحبك.'; onUpdate(); return; }
+    if (ON.role === 'host') { onMemFlip('X', key); onSendState(); onRender(); }
+    else { ON.room.send({ t: 'act', g: 'memory', a: { k: key } }); }
+  }
+
+  function onMemFlip(mark, key) {
+    var st = ON.state;
+    if (!st || st.done || st.turn !== mark) { return; }
+    if (key < 0 || key >= st.f.length) { return; }
+    if (st.m[key] || st.o.indexOf(key) !== -1) { return; }
+    if (st.o.length >= 2) { return; }
+    st.o.push(key);
+    ON.note = '';
+    if (st.o.length < 2) { return; }
+    st.mv++;
+    var a = st.o[0], b = st.o[1];
+    if (st.f[a] === st.f[b]) {
+      st.m[a] = 1; st.m[b] = 1;
+      st.o = [];
+      var left = 0;
+      for (var i = 0; i < st.m.length; i++) { if (!st.m[i]) { left++; } }
+      if (left === 0) { st.done = true; ON.note = 'برافو! خلصتوا اللعبة في ' + st.mv + ' حركة 🎉'; }
+      return;
+    }
+    st.turn = mark === 'X' ? 'O' : 'X';
+    if (ON.memTimer) { window.clearTimeout(ON.memTimer); }
+    ON.memTimer = window.setTimeout(function () {
+      ON.memTimer = null;
+      if (!ON.state) { return; }
+      ON.state.o = [];
+      onSendState();
+      onRender();
+    }, 900);
+  }
+
+  function onMemRender() {
+    var st = ON.state;
+    if (!st) { return; }
+    var html = '', matched = 0;
+    for (var i = 0; i < st.f.length; i++) {
+      if (st.m[i]) { matched++; }
+      var shown = st.m[i] || st.o.indexOf(i) !== -1;
+      html += '<button type="button" class="memcard' + (shown ? ' is-shown' : '') + (st.m[i] ? ' is-matched' : '') +
+        '" data-key="' + i + '" aria-label="' + (shown ? 'كارت ' + FACES[st.f[i]] : 'كارت مقلوب') + '">' +
+        (shown ? FACES[st.f[i]] : '<span class="back">؟</span>') + '</button>';
+    }
+    $('mem-board').innerHTML = html;
+    $('mem-moves').textContent = st.mv;
+    $('mem-found').textContent = matched / 2;
+    $('mem-result').hidden = !st.done;
+    if (st.done) { $('mem-result-title').textContent = 'برافو! خلصتوا اللعبة في ' + st.mv + ' حركة'; }
+    var mine = ON.role === 'host' ? 'X' : 'O';
+    ON.turnText = st.done ? 'خلصتوا اللعبة 🎉' : (st.turn === mine ? 'دورك' : 'دور صاحبك…');
+    $('mem-reset').textContent = 'لعبة جديدة';
+  }
+
+  /* --- wiring --- */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-on]');
+    if (!btn) { return; }
+    var act = btn.getAttribute('data-on'), game = btn.getAttribute('data-game');
+    if (act === 'open') { ON.game = game; ON.phase = 'choose'; ON.note = ''; onUpdate(); }
+    else if (act === 'leave') { onLeave(); }
+    else if (act === 'create') { onCreate(game); }
+    else if (act === 'join') { ON.phase = 'entry'; onUpdate(); window.setTimeout(function () { var i = $('on-code-input'); if (i) { i.focus(); } }, 30); }
+    else if (act === 'go') { onJoin(game); }
+    else if (act === 'share') { onShare(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') { return; }
+    var input = $('on-code-input');
+    if (input && document.activeElement === input) { e.preventDefault(); onJoin(ON.game); }
+  });
+  STOPS.push(function () { if (ON.room) { ON.room.send({ t: 'bye' }); onReset(); } });
 
   /* ---------------- boot ---------------- */
   renderHub();
