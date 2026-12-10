@@ -136,6 +136,11 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
 .onlinebar .onback{margin:0;color:#1f7a3d}
 .onlinebar.is-off .onback{color:#a1121f}
 .padbtn.is-locked{opacity:.3;box-shadow:0 2px 0 var(--ink);cursor:default}
+.charrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 12px}
+.charbtn{display:flex;align-items:center;gap:8px;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:8px 14px;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--ink);font-family:inherit}
+.charbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.charbtn.is-on{background:#ffe680}
+.charrowhint{margin:0 0 10px;text-align:center;font-size:13px;font-weight:800;color:#4a4468}
 .onnote{margin:0;font-size:13px;font-weight:700;color:var(--muted)}
 
 /* shared */
@@ -166,6 +171,11 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
 <p class="note">دوس على كرتين. لو الشكلين زي بعض بيفضلوا مكشوفين، ولو مختلفين بيرجعوا يتقلبوا. حاول تخلص بأقل عدد حركات. وينفع تلعبوها اتنين على تليفونين بكود غرفة.</p>
 <div class="online" id="on-memory"></div>
 <div class="stats"><span class="stat">الحركات: <b id="mem-moves">0</b></span><span class="stat">لقطت: <b id="mem-found">0</b> من <b>8</b></span></div>
+<div class="charrow" id="mem-sets" role="group" aria-label="اختاروا الكروت">
+<button type="button" class="charbtn is-on" data-set="fruit" aria-label="كروت فواكه">🍎</button>
+<button type="button" class="charbtn" data-set="animals" aria-label="كروت حيوانات">🐶</button>
+<button type="button" class="charbtn" data-set="cars" aria-label="كروت مواصلات">🚗</button>
+</div>
 <div class="memory" id="mem-board"></div>
 <div class="result" id="mem-result" hidden><b id="mem-result-title"></b><span>لو عايز تبقى أسرع، جرّب تحفظ مكان الكروت.</span></div>
 <div class="controls"><button type="button" class="btn btn-primary" id="mem-reset">ابدأ من جديد</button></div>
@@ -176,6 +186,11 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
 <h2>اضرب الخلد 🐹</h2>
 <p class="note">الخلد بيطلع من حفرة مختلفة. دوس عليه وهو ظاهر، وكل ضربة بتاخد نقطة. عندك ٣٠ ثانية.</p>
 <div class="stats"><span class="stat">النقط: <b id="mole-score">0</b></span><span class="stat">الوقت: <b id="mole-time">30</b> ثانية</span></div>
+<div class="charrow" id="mole-chars" role="group" aria-label="اختاروا الحيوان">
+<button type="button" class="charbtn is-on" data-mole="mole" aria-label="خلد">🐹</button>
+<button type="button" class="charbtn" data-mole="frog" aria-label="ضفدع">🐸</button>
+<button type="button" class="charbtn" data-mole="chick" aria-label="كتكوت">🐤</button>
+</div>
 <div class="mole" id="mole-board"></div>
 <div class="result" id="mole-result" hidden><b id="mole-result-title"></b><span>جرّب تاني وخد بالك من الحفرة اللي بيطلع منها.</span></div>
 <div class="controls"><button type="button" class="btn btn-primary" id="mole-start">ابدأ اللعب</button></div>
@@ -188,6 +203,11 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
 <div class="online" id="on-xo"></div>
 <div class="stats"><span class="stat"><span id="xo-label-you">إنت</span>: <b id="xo-you">0</b></span><span class="stat"><span id="xo-label-rival">الكمبيوتر</span>: <b id="xo-cpu">0</b></span><span class="stat">تعادل: <b id="xo-draw">0</b></span></div>
 <p class="turn" id="xo-status">دورك: إنت الإكس</p>
+<div class="charrow" id="xo-sets" role="group" aria-label="اختاروا الألوان">
+<button type="button" class="charbtn is-on" data-xoset="rose" aria-label="وردي وأزرق">🩷💙</button>
+<button type="button" class="charbtn" data-xoset="green" aria-label="أخضر وبرتقالي">💚🧡</button>
+<button type="button" class="charbtn" data-xoset="violet" aria-label="بنفسجي وذهبي">💜💛</button>
+</div>
 <div class="xo" id="xo-board"></div>
 <div class="controls"><button type="button" class="btn btn-primary" id="xo-restart">جولة جديدة</button></div>
 <a class="btn btn-secondary" href="#/">رجوع للمكتبة</a>
@@ -221,6 +241,13 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
 <div class="online" id="on-maze"></div>
 <div class="stats"><span class="stat">المستوى: <b id="maze-level">1</b></span><span class="stat">أعلى مستوى: <b id="maze-best">1</b></span></div>
 <div class="players"><span class="pl pl1">لاعب ١: فوق وتحت</span><span class="pl pl2">لاعب ٢: يمين وشمال</span></div>
+<p class="charrowhint">اختاروا مين اللي بيجري ورا مين:</p>
+<div class="charrow" id="maze-chars" role="group" aria-label="اختاروا الشخصية">
+<button type="button" class="charbtn is-on" data-char="mouse" aria-label="فأر بيجري ورا الجبنة">🐭 <span>🧀</span></button>
+<button type="button" class="charbtn" data-char="rabbit" aria-label="أرنب بيجري ورا الجزرة">🐰 <span>🥕</span></button>
+<button type="button" class="charbtn" data-char="cow" aria-label="بقرة بتجري ورا البرسيم">🐮 <span>🌿</span></button>
+<button type="button" class="charbtn" data-char="cat" aria-label="قطة بتجري ورا السمكة">🐱 <span>🐟</span></button>
+</div>
 <div class="maze" id="maze-board"></div>
 <div class="pad" id="maze-pad">
 <button type="button" class="padbtn p1" data-dir="up" style="grid-area:1/2" aria-label="فوق، لاعب ١">⬆️</button>
@@ -270,6 +297,7 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
 </main>
 </div>
 <script src="room.js"></script>
+<script src="online5.js"></script>
 <script>
 (function () {
   'use strict';
@@ -333,13 +361,16 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
 
   /* ---------------- memory ---------------- */
   var FACES = ['🍎', '🚗', '🐶', '⭐', '🌈', '🐟', '🌸', '🎈'];
+  var CARD_SETS = (window.KGOnline && window.KGOnline.CARD_SETS) || { fruit: { faces: FACES } };
+  var memSet = 'fruit';
+  function cardSet(th) { return CARD_SETS[th] || CARD_SETS.fruit; }
   var deck = [], open = [], moves = 0, memBusy = false, memDone = false, memTimer = null;
 
   function makeDeck() {
-    var cards = [];
-    for (var i = 0; i < FACES.length; i++) {
-      cards.push({ key: i * 2, face: FACES[i], matched: false });
-      cards.push({ key: i * 2 + 1, face: FACES[i], matched: false });
+    var faces = cardSet(memSet).faces, cards = [];
+    for (var i = 0; i < faces.length; i++) {
+      cards.push({ key: i * 2, face: faces[i], matched: false });
+      cards.push({ key: i * 2 + 1, face: faces[i], matched: false });
     }
     return shuffle(cards);
   }
@@ -355,6 +386,7 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
         (shown ? c.face : '<span class="back">؟</span>') + '</button>';
     }
     $('mem-board').innerHTML = html;
+    syncPicker('mem-sets', 'data-set', memSet);
     $('mem-moves').textContent = moves;
     $('mem-found').textContent = matchedCount / 2;
     $('mem-result').hidden = !memDone;
@@ -410,6 +442,9 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
 
   /* ---------------- whack a mole ---------------- */
   var HOLES = 9, molePhase = 'idle', moleScore = 0, moleTime = 30, moleAt = null, molePop = null, moleTick = null;
+  var MOLE_CHARS = (window.KGOnline && window.KGOnline.MOLE_CHARS) || { mole: { icon: '🐹', tint: '#fff2d6' } };
+  var moleChar = 'mole';
+  function moleLook(ch) { return MOLE_CHARS[ch] || MOLE_CHARS.mole; }
 
   function renderMole() {
     var html = '';
@@ -417,9 +452,11 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
       var up = molePhase === 'playing' && moleAt === i;
       html += '<button type="button" class="hole' + (up ? ' is-up' : '') + '" data-hole="' + i + '" aria-label="' +
         (up ? 'الخلد هنا، دوس عليه' : 'حفرة فاضية') + '"><span class="pit" aria-hidden="true"></span>' +
-        (up ? '<span class="molemark">🐹</span>' : '') + '</button>';
+        (up ? '<span class="molemark">' + moleLook(moleChar).icon + '</span>' : '') + '</button>';
     }
     $('mole-board').innerHTML = html;
+    $('mole-board').style.background = moleLook(moleChar).tint;
+    syncPicker('mole-chars', 'data-mole', moleChar);
     $('mole-score').textContent = moleScore;
     $('mole-time').textContent = moleTime;
     $('mole-result').hidden = molePhase !== 'over';
@@ -479,8 +516,11 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
     if (corners.length) return corners[Math.floor(Math.random() * corners.length)];
     return empty[Math.floor(Math.random() * empty.length)];
   }
-  function xSvg() { return '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M10 10l20 20M30 10L10 30" stroke="#ff5d8f" stroke-width="6" stroke-linecap="round" fill="none"/></svg>'; }
-  function oSvg() { return '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#3fa9f5" stroke-width="6"/></svg>'; }
+  var XO_SETS = (window.KGOnline && window.KGOnline.XO_SETS) || { rose: { x: '#ff5d8f', o: '#3fa9f5' } };
+  var xoScheme = 'rose';
+  function xoSchemeNow(th) { return XO_SETS[th] || XO_SETS.rose; }
+  function xSvg(col) { return '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M10 10l20 20M30 10L10 30" stroke="' + (col || xoSchemeNow(xoScheme).x) + '" stroke-width="6" stroke-linecap="round" fill="none"/></svg>'; }
+  function oSvg(col) { return '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="' + (col || xoSchemeNow(xoScheme).o) + '" stroke-width="6"/></svg>'; }
   function renderXo() {
     if (ON.phase === 'live' && ON.game === 'xo') { onXoRender(); return; }
     var line = winLine(board), full = board.every(function (c) { return c !== null; });
@@ -489,9 +529,10 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
       var cell = board[i], inLine = line && line.indexOf(i) !== -1;
       var label = cell === 'X' ? 'إكس' : cell === 'O' ? 'دايرة' : 'مربع ' + (i + 1) + ' فاضي';
       html += '<button type="button" class="xocell' + (inLine ? ' is-win' : '') + '" data-cell="' + i + '" aria-label="' + label + '"' +
-        (over || cell ? ' disabled' : '') + '>' + (cell === 'X' ? xSvg() : cell === 'O' ? oSvg() : '') + '</button>';
+        (over || cell ? ' disabled' : '') + '>' + (cell === 'X' ? xSvg(xoSchemeNow(xoScheme).x) : cell === 'O' ? oSvg(xoSchemeNow(xoScheme).o) : '') + '</button>';
     }
     $('xo-board').innerHTML = html;
+    syncPicker('xo-sets', 'data-xoset', xoScheme);
     $('xo-you').textContent = tally.you;
     $('xo-cpu').textContent = tally.cpu;
     $('xo-draw').textContent = tally.draw;
@@ -659,6 +700,21 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
   $('colors-start').addEventListener('click', startColors);
 
   /* ---------------- maze ---------------- */
+  var MAZE_CHARS = (window.KGOnline && window.KGOnline.MAZE_CHARS) || { mouse: { icon: '🐭', goal: '🧀', tint: '#ffe9f1' } };
+  var mazeChar = 'mouse';
+  function mazePair(ch) { return MAZE_CHARS[ch] || MAZE_CHARS.mouse; }
+  function syncPicker(id, attr, value) {
+    var box = $(id);
+    if (!box) { return; }
+    var btns = box.querySelectorAll('[' + attr + ']');
+    for (var i = 0; i < btns.length; i++) { btns[i].classList.toggle('is-on', btns[i].getAttribute(attr) === value); }
+  }
+  function mazeCharSync() {
+    var live = ON.phase === 'live' && ON.game === 'maze';
+    var ch = live && ON.state && ON.state.ch ? ON.state.ch : mazeChar;
+    var btns = document.querySelectorAll('#maze-chars .charbtn');
+    for (var i = 0; i < btns.length; i++) { btns[i].classList.toggle('is-on', btns[i].getAttribute('data-char') === ch); }
+  }
   var maze = { n: 5, cells: [], pos: 0, level: 1, best: 1 };
 
   function genMaze(n) {
@@ -689,14 +745,17 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
       var c = maze.cells[i];
       var style = 'border-top-width:' + (c.n ? 4 : 0) + 'px;border-right-width:' + (c.e ? 4 : 0) +
         'px;border-bottom-width:' + (c.s ? 4 : 0) + 'px;border-left-width:' + (c.w ? 4 : 0) + 'px;';
-      var mark = i === maze.pos ? '🐭' : i === goal ? '🧀' : '';
+      var pair = mazePair(mazeChar);
+      var mark = i === maze.pos ? pair.icon : i === goal ? pair.goal : '';
       html += '<div class="mcell" style="' + style + '">' + mark + '</div>';
     }
     var boardEl = $('maze-board');
     boardEl.style.gridTemplateColumns = 'repeat(' + maze.n + ', minmax(0, 1fr))';
+    boardEl.style.background = mazePair(mazeChar).tint;
     boardEl.innerHTML = html;
     $('maze-level').textContent = maze.level;
     $('maze-best').textContent = maze.best;
+    mazeCharSync();
     onMazePadSync();
   }
   function newMaze(level) {
@@ -736,7 +795,7 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
   $('maze-reset').addEventListener('click', function () {
     $('maze-result').hidden = true;
     if (ON.phase === 'live' && ON.game === 'maze') {
-      if (ON.role === 'host' && ON.state) { ON.state = onNewMaze(ON.state.lvl, ON.state.best); onSendState(); onRender(); }
+      if (ON.role === 'host' && ON.state) { ON.state = onNewMaze(ON.state.lvl, ON.state.best, ON.state.ch); onSendState(); onRender(); }
       return;
     }
     newMaze(maze.level);
@@ -1042,9 +1101,9 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
   }
 
   function onHostStart(game) {
-    if (game === 'maze') { ON.state = onNewMaze(1, 1); }
-    else if (game === 'xo') { ON.state = { b: '.........', turn: 'X', s: { X: 0, O: 0, d: 0 }, over: '' }; }
-    else if (game === 'memory') { ON.state = onNewMem(); }
+    if (game === 'maze') { ON.state = onNewMaze(1, 1, mazeChar); }
+    else if (game === 'xo') { ON.state = { b: '.........', turn: 'X', s: { X: 0, O: 0, d: 0 }, over: '', th: xoScheme }; }
+    else if (game === 'memory') { ON.state = onNewMem(memSet); }
     ON.phase = 'live'; ON.note = '';
     onSendState();
     onRender();
@@ -1052,13 +1111,16 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
 
   function onHostAct(game, a) {
     if (game === 'maze') {
+      if (a.ch) { ON.state.ch = MAZE_CHARS[a.ch] ? a.ch : 'mouse'; }
       if (a.d) { onMazeStep(a.d); }
     } else if (game === 'xo') {
+      if (a.th) { ON.state.th = XO_SETS[a.th] ? a.th : 'rose'; }
       if (a.c !== undefined && a.c !== null) { onXoPlay('O', Number(a.c)); }
       if (a.newRound) { onXoNewRound(); }
     } else if (game === 'memory') {
       if (a.k !== undefined && a.k !== null) { onMemFlip('O', Number(a.k)); }
-      if (a.restart) { ON.state = onNewMem(); }
+      if (a.th) { ON.state = onNewMem(a.th); }
+      if (a.restart) { ON.state = onNewMem(ON.state.th); }
     }
     onSendState();
     onRender();
@@ -1083,9 +1145,9 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
   }
 
   /* --- maze --- */
-  function onNewMaze(level, best) {
+  function onNewMaze(level, best, ch) {
     var n = Math.min(5 + Math.floor((level - 1) / 1), 8);
-    return { lvl: level, n: n, walls: onEncodeWalls(genMaze(n)), pos: 0, best: best || level };
+    return { lvl: level, n: n, walls: onEncodeWalls(genMaze(n)), pos: 0, best: best || level, ch: ch || 'mouse' };
   }
 
   function onMazeStep(dir) {
@@ -1102,7 +1164,7 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
     if (st.pos === cells.length - 1) {
       var cleared = st.lvl;
       if (cleared + 1 > st.best) { st.best = cleared + 1; }
-      var fresh = onNewMaze(cleared + 1, st.best);
+      var fresh = onNewMaze(cleared + 1, st.best, st.ch);
       ON.state = fresh;
       ON.note = 'برافو! خلصتوا المستوى ' + cleared + ' 🎉';
       return true;
@@ -1128,17 +1190,20 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
       var c = cells[i];
       var style = 'border-top-width:' + (c.n ? 4 : 0) + 'px;border-right-width:' + (c.e ? 4 : 0) +
         'px;border-bottom-width:' + (c.s ? 4 : 0) + 'px;border-left-width:' + (c.w ? 4 : 0) + 'px;';
-      var mark = i === st.pos ? '🐭' : i === goal ? '🧀' : '';
+      var pair = mazePair(st.ch);
+      var mark = i === st.pos ? pair.icon : i === goal ? pair.goal : '';
       html += '<div class="mcell" style="' + style + '">' + mark + '</div>';
     }
     var boardEl = $('maze-board');
     boardEl.style.gridTemplateColumns = 'repeat(' + st.n + ', minmax(0, 1fr))';
+    boardEl.style.background = mazePair(st.ch).tint;
     boardEl.innerHTML = html;
     $('maze-level').textContent = st.lvl;
     $('maze-best').textContent = st.best;
     $('maze-result').hidden = !ON.note;
     if (ON.note) { $('maze-result-title').textContent = ON.note; }
     ON.turnText = ON.role === 'host' ? 'إنت مسؤول عن ⬆️⬇️ وصاحبك عن ⬅️➡️' : 'إنت مسؤول عن ⬅️➡️ وصاحبك عن ⬆️⬇️';
+    mazeCharSync();
     onMazePadSync();
   }
 
@@ -1205,9 +1270,10 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
       var v = cells[i], inLine = line && line.indexOf(i) !== -1;
       var label = v === 'X' ? 'إكس' : v === 'O' ? 'دايرة' : 'مربع ' + (i + 1) + ' فاضي';
       html += '<button type="button" class="xocell' + (inLine ? ' is-win' : '') + '" data-cell="' + i + '" aria-label="' + label + '"' +
-        (st.over || v !== '.' ? ' disabled' : '') + '>' + (v === 'X' ? xSvg() : v === 'O' ? oSvg() : '') + '</button>';
+        (st.over || v !== '.' ? ' disabled' : '') + '>' + (v === 'X' ? xSvg(xoSchemeNow(st.th).x) : v === 'O' ? oSvg(xoSchemeNow(st.th).o) : '') + '</button>';
     }
     $('xo-board').innerHTML = html;
+    syncPicker('xo-sets', 'data-xoset', st.th || xoScheme);
     $('xo-you').textContent = st.s.X || 0;
     $('xo-cpu').textContent = st.s.O || 0;
     $('xo-draw').textContent = st.s.d || 0;
@@ -1221,13 +1287,13 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
   }
 
   /* --- memory --- */
-  function onNewMem() {
-    var f = [];
-    for (var i = 0; i < FACES.length; i++) { f.push(i); f.push(i); }
+  function onNewMem(th) {
+    var n = cardSet(th).faces.length, f = [];
+    for (var i = 0; i < n; i++) { f.push(i); f.push(i); }
     f = shuffle(f);
     var m = [];
     for (var j = 0; j < f.length; j++) { m.push(0); }
-    return { f: f, m: m, o: [], mv: 0, turn: 'X', done: false };
+    return { f: f, m: m, o: [], mv: 0, turn: 'X', done: false, th: th || memSet };
   }
 
   function onMemTap(key) {
@@ -1278,10 +1344,11 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
       if (st.m[i]) { matched++; }
       var shown = st.m[i] || st.o.indexOf(i) !== -1;
       html += '<button type="button" class="memcard' + (shown ? ' is-shown' : '') + (st.m[i] ? ' is-matched' : '') +
-        '" data-key="' + i + '" aria-label="' + (shown ? 'كارت ' + FACES[st.f[i]] : 'كارت مقلوب') + '">' +
-        (shown ? FACES[st.f[i]] : '<span class="back">؟</span>') + '</button>';
+        '" data-key="' + i + '" aria-label="' + (shown ? 'كارت ' + cardSet(st.th).faces[st.f[i]] : 'كارت مقلوب') + '">' +
+        (shown ? cardSet(st.th).faces[st.f[i]] : '<span class="back">؟</span>') + '</button>';
     }
     $('mem-board').innerHTML = html;
+    syncPicker('mem-sets', 'data-set', st.th || memSet);
     $('mem-moves').textContent = st.mv;
     $('mem-found').textContent = matched / 2;
     $('mem-result').hidden = !st.done;
@@ -1293,6 +1360,46 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
 
   /* --- wiring --- */
   document.addEventListener('click', function (e) {
+    var chBtn = e.target.closest('#maze-chars [data-char]');
+    if (chBtn) {
+      var pick = chBtn.getAttribute('data-char');
+      if (!MAZE_CHARS[pick]) { return; }
+      if (ON.phase === 'live' && ON.game === 'maze') {
+        if (ON.role === 'host' && ON.state) { ON.state.ch = pick; onSendState(); onRender(); }
+        else if (ON.room) { ON.room.send({ t: 'act', g: 'maze', a: { ch: pick } }); }
+      } else { mazeChar = pick; renderMaze(); }
+      return;
+    }
+    var mBtn = e.target.closest('#mole-chars [data-mole]');
+    if (mBtn) {
+      var pickMole = mBtn.getAttribute('data-mole');
+      if (!MOLE_CHARS[pickMole]) { return; }
+      if (ON.phase === 'live' && ON.game === 'mole') {
+        if (ON.role === 'host' && ON.state) { ON.state.ch = pickMole; onSendState(); onRender(); }
+        else if (ON.room) { ON.room.send({ t: 'act', g: 'mole', a: { ch: pickMole } }); }
+      } else { moleChar = pickMole; renderMole(); }
+      return;
+    }
+    var sBtn = e.target.closest('#mem-sets [data-set]');
+    if (sBtn) {
+      var pickSet = sBtn.getAttribute('data-set');
+      if (!CARD_SETS[pickSet]) { return; }
+      if (ON.phase === 'live' && ON.game === 'memory') {
+        if (ON.role === 'host' && ON.state) { ON.state = onNewMem(pickSet); onSendState(); onRender(); }
+        else if (ON.room) { ON.room.send({ t: 'act', g: 'memory', a: { th: pickSet } }); }
+      } else { memSet = pickSet; memReset(); }
+      return;
+    }
+    var xBtn = e.target.closest('#xo-sets [data-xoset]');
+    if (xBtn) {
+      var pickXo = xBtn.getAttribute('data-xoset');
+      if (!XO_SETS[pickXo]) { return; }
+      if (ON.phase === 'live' && ON.game === 'xo') {
+        if (ON.role === 'host' && ON.state) { ON.state.th = pickXo; onSendState(); onRender(); }
+        else if (ON.room) { ON.room.send({ t: 'act', g: 'xo', a: { th: pickXo } }); }
+      } else { xoScheme = pickXo; renderXo(); }
+      return;
+    }
     var btn = e.target.closest('[data-on]');
     if (!btn) { return; }
     var act = btn.getAttribute('data-on'), game = btn.getAttribute('data-game');
@@ -1323,5 +1430,6 @@ h2{margin:0 0 10px;font-size:22px;font-weight:800}
   route();
 })();
 </script>
+<script src="online5-ui.js"></script>
 </body>
 </html>
