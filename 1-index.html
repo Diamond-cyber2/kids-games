@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة ألعاب صغيرة</title>
+<meta name="description" content="ثماني ألعاب سريعة للأطفال، بتفتح على الموبايل والكمبيوتر من غير تحميل.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#2b2350;
+  --cream:#fff5dd;
+  --paper:#fffdf7;
+  --pink:#ff5d8f;
+  --blue:#3fa9f5;
+  --green:#3fbf5f;
+  --yellow:#ffcc33;
+  --purple:#9b6ef3;
+  --orange:#ff8a3d;
+  --sky:#5ec8f0;
+  --lime:#a5d84a;
+  --muted:#5b5286;
+  --font:"Segoe UI",Tahoma,"Noto Kufi Arabic","Cairo",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background-color:var(--cream);
+  background-image:radial-gradient(#ffdc94 2.5px,transparent 2.5px);
+  background-size:24px 24px;
+  color:var(--ink);
+  font-family:var(--font);
+  line-height:1.55;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 48px}
+.card{background:var(--paper);border:4px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 var(--ink);padding:18px}
+@media(min-width:720px){.card{padding:26px}}
+h1{margin:0 0 10px;font-size:29px;line-height:1.25;font-weight:800;letter-spacing:-.3px}
+@media(min-width:720px){h1{font-size:34px}}
+.fact{display:inline-block;margin:0 0 12px;padding:3px 14px;border:3px solid var(--ink);border-radius:999px;background:var(--yellow);color:var(--ink);font-size:14px;font-weight:800;box-shadow:0 3px 0 var(--ink)}
+.intro{margin:0 0 22px;color:var(--muted);font-size:15px}
+h2{margin:0 0 10px;font-size:22px;font-weight:800}
+.note{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:18px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gcard{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:14px;border:4px solid var(--ink);border-radius:24px;background:#fff;box-shadow:0 6px 0 var(--ink)}
+.ghead{display:flex;align-items:center;gap:10px}
+.gicon{display:grid;place-items:center;flex:0 0 auto;width:58px;height:58px;border:3px solid var(--ink);border-radius:18px;font-size:30px;line-height:1;background:#ffe680}
+.gtitle{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gname{margin:0;font-size:18px;font-weight:800;line-height:1.35}
+.gmeta{font-size:12px;font-weight:700;color:#5b46a8;background:#efeaff;border-radius:999px;padding:1px 10px;align-self:flex-start}
+.gdetail{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.gbest{font-size:13px;font-weight:800;color:#1f7a3d;background:#e4fbe8;border-radius:999px;padding:2px 10px;align-self:flex-start}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border:3px solid var(--ink);border-radius:999px;font-family:var(--font);font-size:16px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .08s ease,box-shadow .08s ease;background:#fff;color:var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn-primary{background:var(--pink);color:#fff}
+.btn-secondary{background:#fff;color:var(--ink)}
+.gcard .btn{margin-top:auto}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.stat{font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:999px;padding:3px 12px}
+.stat b{font-weight:800;color:#1f7a3d}
+.pad,.memory,.mole,.xo,.options,.balloons,.letteropts,.swatches,.maze{width:100%;box-sizing:border-box}
+/* memory */
+.memory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px;margin:0 auto 16px}
+.memcard{display:grid;place-items:center;padding:0;aspect-ratio:1/1;border:3px solid var(--ink);border-radius:16px;background:var(--purple);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .1s,background .12s}
+.memcard.is-shown{background:#fff;transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.memcard.is-matched{background:#d8f8dd}
+.memcard:active{transform:scale(.95)}
+.back{font-size:24px;color:#fff}
+/* mole */
+.mole{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:360px;margin:0 auto 16px}
+.hole{position:relative;overflow:hidden;padding:0;aspect-ratio:1/1;border:3px solid var(--ink);border-radius:18px;background:#d9c3a5;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:background .12s}
+.pit{position:absolute;inset:38% 20% 16%;border-radius:50%;background:#8d6e4f;box-shadow:inset 0 4px 8px rgb(43 35 80 / .45)}
+.hole.is-up{background:#ffe680}
+.molemark{position:absolute;inset:0;display:grid;place-items:center;font-size:32px}
+/* xo */
+.turn{margin:0 0 12px;font-size:16px;font-weight:800}
+.xo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:320px;margin:0 auto 16px}
+.xocell{display:grid;place-items:center;padding:0;aspect-ratio:1/1;border:3px solid var(--ink);border-radius:18px;background:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.xocell:disabled{cursor:default}
+.xocell.is-win{background:#d8f8dd}
+/* math */
+.question{display:grid;place-items:center;margin:0 0 16px;padding:18px;border:3px solid var(--ink);border-radius:22px;background:#ffe680;font-size:32px;line-height:1.2;font-weight:800}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:440px;margin:0 auto 16px}
+.option{min-height:58px;border:3px solid var(--ink);border-radius:18px;background:#fff;font-family:var(--font);font-size:23px;font-weight:800;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.option.is-wrong{background:#ffe0e6;border-color:var(--pink);color:var(--pink)}
+.option.is-right{background:#d8f8dd;border-color:var(--green)}
+/* colours */
+.target{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:15px;font-weight:700}
+.target b{font-weight:800}
+.dot{width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);flex:0 0 auto}
+.balloons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:400px;margin:0 auto 16px}
+.balloon{padding:0;aspect-ratio:1/1;border:3px solid var(--ink);border-radius:50%;cursor:pointer;box-shadow:0 4px 0 var(--ink);background-image:radial-gradient(circle at 34% 26%,rgb(255 255 255 / .6),rgb(255 255 255 / 0) 48%)}
+.balloon.is-miss{box-shadow:0 0 0 4px var(--pink)}
+/* maze */
+.maze{display:grid;gap:0;direction:ltr;width:min(340px,100%);margin:0 auto 16px;border:4px solid var(--ink);border-radius:20px;overflow:hidden;background:#e8f7ff}
+.mcell{position:relative;aspect-ratio:1/1;display:grid;place-items:center;font-size:19px;line-height:1;border-style:solid;border-color:var(--ink);border-width:0}
+.pad{display:grid;direction:ltr;grid-template-columns:repeat(3,66px);grid-template-rows:repeat(2,66px);gap:8px;justify-content:center;margin:0 auto 16px}
+.padbtn{display:grid;place-items:center;border:3px solid var(--ink);border-radius:20px;background:#fff;font-size:26px;cursor:pointer;box-shadow:0 4px 0 var(--ink);padding:0}
+.padbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+/* letters */
+.letterbox{display:grid;place-items:center;max-width:340px;margin:0 auto 16px;padding:10px;border:4px solid var(--ink);border-radius:24px;background:var(--sky);font-size:64px;font-weight:800;line-height:1.1;color:#0d3b52}
+.letteropts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:440px;margin:0 auto 16px}
+.letteropt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:3px solid var(--ink);border-radius:20px;background:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ink);font-family:var(--font)}
+.letteropt .em{font-size:40px;line-height:1.1}
+.letteropt .wd{font-size:13px;font-weight:700;color:var(--muted)}
+.letteropt.is-wrong{background:#ffe0e6;border-color:var(--pink)}
+.letteropt.is-right{background:#d8f8dd;border-color:var(--green)}
+/* paint */
+.paint-svg{display:block;width:min(360px,100%);height:auto;margin:0 auto 14px}
+.paint-region{fill:#fff;stroke:var(--ink);stroke-width:3;cursor:pointer;transition:fill .12s}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 16px}
+.swatch{width:48px;height:48px;padding:0;border:3px solid var(--ink);border-radius:50%;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.swatch.is-on{box-shadow:0 0 0 4px var(--yellow),0 4px 0 var(--ink)}
+/* shared */
+.result{display:flex;flex-direction:column;gap:4px;margin:0 0 16px;padding:14px 16px;border:3px solid var(--ink);border-radius:20px;background:#e4fbe8;font-size:15px;font-weight:700}
+.result span{font-size:13px;font-weight:400;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.closing{margin:26px 0 0;padding-top:14px;border-top:3px dashed #e3d6b8;font-size:13px;color:#8a7f6a}
+[hidden]{display:none!important}
+.btn:focus-visible,.memcard:focus-visible,.hole:focus-visible,.xocell:focus-visible,.option:focus-visible,.balloon:focus-visible,.padbtn:focus-visible,.letteropt:focus-visible,.swatch:focus-visible,.paint-region:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="card">
+<header>
+<h1>مكتبة ألعاب صغيرة 🎮</h1>
+<span class="fact">ثماني ألعاب</span>
+<p class="intro">ثماني ألعاب سريعة للأطفال، بتفتح على الموبايل والكمبيوتر من غير تحميل. كل لعبة في صفحة لوحدها، وأحسن نتيجة بتفضل ظاهرة لحد ما تقفل الصفحة.</p>
+</header>
+<section id="view-hub">
+<h2>اختار لعبة</h2>
+<p class="note">دوس على «العب» جنب أي لعبة. الألعاب كلها بتفتح هنا على طول، ومحتاجة نت بس.</p>
+<div class="grid" id="hub-grid"></div>
+</section>
+
+<section id="view-memory" hidden>
+<h2>لعبة الذاكرة 🃏</h2>
+<p class="note">دوس على كرتين. لو الشكلين زي بعض بيفضلوا مكشوفين، ولو مختلفين بيرجعوا يتقلبوا. حاول تخلص بأقل عدد حركات.</p>
+<div class="stats"><span class="stat">الحركات: <b id="mem-moves">0</b></span><span class="stat">لقطت: <b id="mem-found">0</b> من <b>8</b></span></div>
+<div class="memory" id="mem-board"></div>
+<div class="result" id="mem-result" hidden><b id="mem-result-title"></b><span>لو عايز تبقى أسرع، جرّب تحفظ مكان الكروت.</span></div>
+<div class="controls"><button type="button" class="btn btn-primary" id="mem-reset">ابدأ من جديد</button></div>
+<a class="btn btn-secondary" href="#/">رجوع للمكتبة</a>
+</section>
+
+<section id="view-mole" hidden>
+<h2>اضرب الخلد 🐹</h2>
+<p class="note">الخلد بيطلع من حفرة مختلفة. دوس عليه وهو ظاهر، وكل ضربة بتاخد نقطة. عندك ٣٠ ثانية.</p>
+<div class="stats"><span class="stat">النقط: <b id="mole-score">0</b></span><span class="stat">الوقت: <b id="mole-time">30</b> ثانية</span></div>
+<div class="mole" id="mole-board"></div>
+<div class="result" id="mole-result" hidden><b id="mole-result-title"></b><span>جرّب تاني وخد بالك من الحفرة اللي بيطلع منها.</span></div>
+<div class="controls"><button type="button" class="btn btn-primary" id="mole-start">ابدأ اللعب</button></div>
+<a class="btn btn-secondary" href="#/">رجوع للمكتبة</a>
+</section>
+
+<section id="view-xo" hidden>
+<h2>إكس أو ⭕</h2>
+<p class="note">إنت بعلامة الإكس الوردي والكمبيوتر بالدايرة الزرقا. أول واحد يعمل ثلاثة في صف واحد (أفقي أو رأسي أو مايل) يكسب.</p>
+<div class="stats"><span class="stat">إنت: <b id="xo-you">0</b></span><span class="stat">الكمبيوتر: <b id="xo-cpu">0</b></span><span class="stat">تعادل: <b id="xo-draw">0</b></span></div>
+<p class="turn" id="xo-status">دورك: إنت الإكس</p>
+<div class="xo" id="xo-board"></div>
+<div class="controls"><button type="button" class="btn btn-primary" id="xo-restart">جولة جديدة</button></div>
+<a class="btn btn-secondary" href="#/">رجوع للمكتبة</a>
+</section>
+
+<section id="view-math" hidden>
+<h2>الحساب السريع ➕</h2>
+<p class="note">كل سؤال فيه أربع إجابات. دوس على الإجابة الصح وبتاخد نقطة، والسؤال اللي بعده بيظهر على طول. عندك ٣٠ ثانية.</p>
+<div class="stats"><span class="stat">النقط: <b id="math-score">0</b></span><span class="stat">الوقت: <b id="math-time">30</b> ثانية</span></div>
+<div class="question" dir="ltr" id="math-question">؟</div>
+<div class="options" id="math-options"></div>
+<div class="result" id="math-result" hidden><b id="math-result-title"></b><span>لو غلطت في سؤال، جرّب تعد بصباعك على الأرقام قبل ما تختار.</span></div>
+<div class="controls"><button type="button" class="btn btn-primary" id="math-start">ابدأ اللعب</button></div>
+<a class="btn btn-secondary" href="#/">رجوع للمكتبة</a>
+</section>
+
+<section id="view-colors" hidden>
+<h2>صيّاد الألوان 🎈</h2>
+<p class="note">فوق بتلاقي اللون المطلوب. دوس على البالونات اللي بلونه بس، وكل بالون صح بياخد نقطة. البالون الغلط بينقص نقطة.</p>
+<div class="stats"><span class="stat">النقط: <b id="colors-score">0</b></span><span class="stat">الوقت: <b id="colors-time">30</b> ثانية</span></div>
+<div class="target"><span class="dot" id="colors-dot"></span><span>دوّر على: <b id="colors-name"></b></span></div>
+<div class="balloons" id="colors-board"></div>
+<div class="result" id="colors-result" hidden><b id="colors-result-title"></b><span>الألوان اللي في اللعبة: أحمر، أزرق، أخضر، أصفر.</span></div>
+<div class="controls"><button type="button" class="btn btn-primary" id="colors-start">ابدأ اللعب</button></div>
+<a class="btn btn-secondary" href="#/">رجوع للمكتبة</a>
+</section>
+
+<section id="view-maze" hidden>
+<h2>المتاهة 🐭</h2>
+<p class="note">حرّك الفار بالأسهم اللي تحت (أو أسهم الكيبورد) لحد ما يوصل للجبنة. كل مرة توصل، بيطلع لك متاهة جديدة أكبر شوية.</p>
+<div class="stats"><span class="stat">المستوى: <b id="maze-level">1</b></span><span class="stat">أعلى مستوى: <b id="maze-best">1</b></span></div>
+<div class="maze" id="maze-board"></div>
+<div class="pad" id="maze-pad">
+<button type="button" class="padbtn" data-dir="up" style="grid-area:1/2" aria-label="فوق">⬆️</button>
+<button type="button" class="padbtn" data-dir="left" style="grid-area:2/1" aria-label="شمال">⬅️</button>
+<button type="button" class="padbtn" data-dir="down" style="grid-area:2/2" aria-label="تحت">⬇️</button>
+<button type="button" class="padbtn" data-dir="right" style="grid-area:2/3" aria-label="يمين">➡️</button>
+</div>
+<div class="result" id="maze-result" hidden><b id="maze-result-title"></b><span>كمّل للجبنة اللي بعدها.</span></div>
+<div class="controls"><button type="button" class="btn btn-primary" id="maze-reset">متاهة جديدة</button></div>
+<a class="btn btn-secondary" href="#/">رجوع للمكتبة</a>
+</section>
+
+<section id="view-letters" hidden>
+<h2>حرف وكلمة 🔤</h2>
+<p class="note">فوق بتلاقي حرف كبير. من الصور التلاتة، دوس على الصورة اللي اسمها يبدأ بالحرف ده. عندك ٣٠ ثانية.</p>
+<div class="stats"><span class="stat">النقط: <b id="letters-score">0</b></span><span class="stat">الوقت: <b id="letters-time">30</b> ثانية</span></div>
+<div class="letterbox" id="letters-letter">أ</div>
+<div class="letteropts" id="letters-board"></div>
+<div class="result" id="letters-result" hidden><b id="letters-result-title"></b><span>جرّب تقول اسم الصورة بصوت عالي قبل ما تدوس.</span></div>
+<div class="controls"><button type="button" class="btn btn-primary" id="letters-start">ابدأ اللعب</button></div>
+<a class="btn btn-secondary" href="#/">رجوع للمكتبة</a>
+</section>
+
+<section id="view-paint" hidden>
+<h2>لوّن الفراشة 🎨</h2>
+<p class="note">اختار لون من الألوان، وبعدها دوس على أي جزء في الصورة عشان يتلوّن. مفيش وقت ولا نقط، العب على راحتك.</p>
+<div class="swatches" id="paint-swatches"></div>
+<svg class="paint-svg" id="paint-svg" viewBox="0 0 220 210" role="img" aria-label="فراشة للتلوين">
+<g id="paint-art">
+<ellipse class="paint-region" data-r="w1" cx="66" cy="72" rx="44" ry="35" transform="rotate(-18 66 72)"/>
+<ellipse class="paint-region" data-r="w2" cx="154" cy="72" rx="44" ry="35" transform="rotate(18 154 72)"/>
+<ellipse class="paint-region" data-r="w3" cx="74" cy="140" rx="36" ry="29" transform="rotate(14 74 140)"/>
+<ellipse class="paint-region" data-r="w4" cx="146" cy="140" rx="36" ry="29" transform="rotate(-14 146 140)"/>
+<path d="M104 66 C 96 46, 84 40, 74 34" fill="none" stroke="#2b2350" stroke-width="3" stroke-linecap="round"/>
+<path d="M116 66 C 124 46, 136 40, 146 34" fill="none" stroke="#2b2350" stroke-width="3" stroke-linecap="round"/>
+<circle cx="72" cy="32" r="4" fill="#2b2350"/>
+<circle cx="148" cy="32" r="4" fill="#2b2350"/>
+<rect class="paint-region" data-r="body" x="102" y="70" width="16" height="82" rx="8"/>
+<circle class="paint-region" data-r="head" cx="110" cy="62" r="13"/>
+</g>
+</svg>
+<div class="controls"><button type="button" class="btn btn-primary" id="paint-clear">امسح الألوان</button></div>
+<a class="btn btn-secondary" href="#/">رجوع للمكتبة</a>
+</section>
+
+<p class="closing">اتعملت ١٠ ديسمبر ٢٠٢٦. مفيش أي حاجة بتتحفظ ولا بتتبعت من الصفحة دي.</p>
+</main>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var best = {};
+
+  var GAMES = [
+    { id: 'memory', icon: '🃏', color: '#ffe680', name: 'لعبة الذاكرة', age: 'من ٤ سنين', detail: 'اقلّب كرتين في المرة، ولو الشكلين زي بعض خدهم.', bestLabel: 'أقل عدد حركات' },
+    { id: 'mole', icon: '🐹', color: '#ffd6a5', name: 'اضرب الخلد', age: 'من ٥ سنين', detail: 'الخلد بيطلع من مكان مختلف كل شوية. دوس عليه قبل ما يختفي.', bestLabel: 'أحسن نتيجة' },
+    { id: 'xo', icon: '⭕', color: '#cdeaff', name: 'إكس أو', age: 'من ٦ سنين', detail: 'ثلاثة في صف واحد تكسب. الكمبيوتر بيلعب معاك.', bestLabel: 'أحسن نتيجة' },
+    { id: 'math', icon: '➕', color: '#d9f99d', name: 'الحساب السريع', age: 'من ٦ سنين', detail: 'جمع وطرح بأرقام صغيرة، واختار الإجابة الصح قبل الوقت ما يخلص.', bestLabel: 'أحسن نتيجة' },
+    { id: 'colors', icon: '🎈', color: '#ffc2d1', name: 'صيّاد الألوان', age: 'من ٣ سنين', detail: 'اللون اللي فوق هو المطلوب. دوس على البالونات اللي بلونه.', bestLabel: 'أحسن نتيجة' },
+    { id: 'maze', icon: '🐭', color: '#cdb4ff', name: 'المتاهة', age: 'من ٥ سنين', detail: 'حرّك الفار بالأسهم لحد ما يوصل للجبنة.', bestLabel: 'أعلى مستوى' },
+    { id: 'letters', icon: '🔤', color: '#a8f0e0', name: 'حرف وكلمة', age: 'من ٥ سنين', detail: 'حرف كبير فوق وتلات صور. دوس على الصورة اللي اسمها يبدأ بالحرف.', bestLabel: 'أحسن نتيجة' },
+    { id: 'paint', icon: '🎨', color: '#ffd6e8', name: 'لوّن الفراشة', age: 'من ٣ سنين', detail: 'اختار لون ودوس على أي جزء في الصورة عشان يتلوّن.', bestLabel: '' }
+  ];
+
+  function renderHub() {
+    var html = '';
+    for (var i = 0; i < GAMES.length; i++) {
+      var g = GAMES[i], v = best[g.id];
+      var badge = (v === undefined || !g.bestLabel) ? '' : '<span class="gbest">' + g.bestLabel + ': ' + v + '</span>';
+      html += '<div class="gcard">' +
+        '<div class="ghead"><span class="gicon" style="background:' + g.color + '">' + g.icon + '</span>' +
+        '<div class="gtitle"><h3 class="gname">' + g.name + '</h3><span class="gmeta">' + g.age + '</span></div></div>' +
+        '<p class="gdetail">' + g.detail + '</p>' + badge +
+        '<a class="btn btn-primary" href="#/' + g.id + '">العب</a></div>';
+    }
+    $('hub-grid').innerHTML = html;
+  }
+
+  function record(id, value, lower) {
+    var old = best[id];
+    if (old !== undefined && (lower ? value >= old : value <= old)) return;
+    best[id] = value;
+    renderHub();
+  }
+
+  function shuffle(items) {
+    var copy = items.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = copy[i]; copy[i] = copy[j]; copy[j] = t;
+    }
+    return copy;
+  }
+
+  /* ---------------- routing ---------------- */
+  var VIEWS = { '': 'view-hub', memory: 'view-memory', mole: 'view-mole', xo: 'view-xo', math: 'view-math', colors: 'view-colors', maze: 'view-maze', letters: 'view-letters', paint: 'view-paint' };
+  var STOPS = [];
+  function route() {
+    var key = (location.hash || '').replace(/^#\/?/, '').replace(/\/$/, '');
+    if (!VIEWS[key]) key = '';
+    for (var i = 0; i < STOPS.length; i++) { try { STOPS[i](); } catch (e) {} }
+    for (var name in VIEWS) { $(VIEWS[name]).hidden = VIEWS[name] !== VIEWS[key]; }
+    window.scrollTo(0, 0);
+    if (key === 'maze') mazeFocus();
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------------- memory ---------------- */
+  var FACES = ['🍎', '🚗', '🐶', '⭐', '🌈', '🐟', '🌸', '🎈'];
+  var deck = [], open = [], moves = 0, memBusy = false, memDone = false, memTimer = null;
+
+  function makeDeck() {
+    var cards = [];
+    for (var i = 0; i < FACES.length; i++) {
+      cards.push({ key: i * 2, face: FACES[i], matched: false });
+      cards.push({ key: i * 2 + 1, face: FACES[i], matched: false });
+    }
+    return shuffle(cards);
+  }
+  function renderMem() {
+    var html = '', matchedCount = 0;
+    for (var i = 0; i < deck.length; i++) {
+      var c = deck[i];
+      if (c.matched) matchedCount++;
+      var shown = c.matched || open.indexOf(c.key) !== -1;
+      html += '<button type="button" class="memcard' + (shown ? ' is-shown' : '') + (c.matched ? ' is-matched' : '') +
+        '" data-key="' + c.key + '" aria-label="' + (shown ? 'كارت ' + c.face : 'كارت مقلوب') + '">' +
+        (shown ? c.face : '<span class="back">؟</span>') + '</button>';
+    }
+    $('mem-board').innerHTML = html;
+    $('mem-moves').textContent = moves;
+    $('mem-found').textContent = matchedCount / 2;
+    $('mem-result').hidden = !memDone;
+    if (memDone) $('mem-result-title').textContent = 'برافو! خلصت اللعبة في ' + moves + ' حركة';
+  }
+  function memReset() {
+    if (memTimer !== null) { window.clearTimeout(memTimer); memTimer = null; }
+    deck = makeDeck(); open = []; moves = 0; memBusy = false; memDone = false;
+    renderMem();
+  }
+  function flip(key) {
+    if (memBusy || memDone) return;
+    var card = null, i;
+    for (i = 0; i < deck.length; i++) if (deck[i].key === key) card = deck[i];
+    if (!card || card.matched || open.indexOf(key) !== -1) return;
+    open.push(key);
+    if (open.length < 2) { renderMem(); return; }
+    moves++;
+    var first = null, second = null;
+    for (i = 0; i < deck.length; i++) {
+      if (deck[i].key === open[0]) first = deck[i];
+      if (deck[i].key === open[1]) second = deck[i];
+    }
+    if (first && second && first.face === second.face) {
+      var left = 0;
+      for (i = 0; i < deck.length; i++) if (!deck[i].matched && deck[i].key !== first.key && deck[i].key !== second.key) left++;
+      first.matched = true; second.matched = true;
+      open = [];
+      if (left === 0) { memDone = true; record('memory', moves, true); }
+      renderMem();
+      return;
+    }
+    memBusy = true;
+    renderMem();
+    memTimer = window.setTimeout(function () { open = []; memBusy = false; memTimer = null; renderMem(); }, 800);
+  }
+  $('mem-board').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-key]');
+    if (btn) flip(Number(btn.getAttribute('data-key')));
+  });
+  $('mem-reset').addEventListener('click', memReset);
+
+  /* ---------------- whack a mole ---------------- */
+  var HOLES = 9, molePhase = 'idle', moleScore = 0, moleTime = 30, moleAt = null, molePop = null, moleTick = null;
+
+  function renderMole() {
+    var html = '';
+    for (var i = 0; i < HOLES; i++) {
+      var up = molePhase === 'playing' && moleAt === i;
+      html += '<button type="button" class="hole' + (up ? ' is-up' : '') + '" data-hole="' + i + '" aria-label="' +
+        (up ? 'الخلد هنا، دوس عليه' : 'حفرة فاضية') + '"><span class="pit" aria-hidden="true"></span>' +
+        (up ? '<span class="molemark">🐹</span>' : '') + '</button>';
+    }
+    $('mole-board').innerHTML = html;
+    $('mole-score').textContent = moleScore;
+    $('mole-time').textContent = moleTime;
+    $('mole-result').hidden = molePhase !== 'over';
+    if (molePhase === 'over') $('mole-result-title').textContent = 'خلص الوقت. جبت ' + moleScore + ' نقطة';
+    $('mole-start').textContent = molePhase === 'idle' ? 'ابدأ اللعب' : molePhase === 'playing' ? 'ابدأ من الأول' : 'العب تاني';
+  }
+  function stopMole() {
+    if (molePop) { window.clearInterval(molePop); molePop = null; }
+    if (moleTick) { window.clearInterval(moleTick); moleTick = null; }
+  }
+  STOPS.push(stopMole);
+  function startMole() {
+    stopMole();
+    moleScore = 0; moleTime = 30; molePhase = 'playing';
+    moleAt = Math.floor(Math.random() * HOLES);
+    molePop = window.setInterval(function () { moleAt = Math.floor(Math.random() * HOLES); renderMole(); }, 800);
+    moleTick = window.setInterval(function () {
+      moleTime = moleTime > 0 ? moleTime - 1 : 0;
+      if (moleTime === 0) { molePhase = 'over'; moleAt = null; stopMole(); record('mole', moleScore); }
+      renderMole();
+    }, 1000);
+    renderMole();
+  }
+  $('mole-board').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-hole]');
+    if (!btn || molePhase !== 'playing') return;
+    if (Number(btn.getAttribute('data-hole')) !== moleAt) return;
+    moleScore++;
+    moleAt = Math.floor(Math.random() * HOLES);
+    renderMole();
+  });
+  $('mole-start').addEventListener('click', startMole);
+
+  /* ---------------- tic tac toe ---------------- */
+  var LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+  var board = [null, null, null, null, null, null, null, null, null], turn = 'you';
+  var tally = { you: 0, cpu: 0, draw: 0 }, xoCounted = false;
+
+  function winLine(b) {
+    for (var i = 0; i < LINES.length; i++) {
+      var l = LINES[i];
+      if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) return l;
+    }
+    return null;
+  }
+  function findMove(b, mark) {
+    var empty = [], i, j;
+    for (i = 0; i < b.length; i++) if (!b[i]) empty.push(i);
+    for (i = 0; i < LINES.length; i++) {
+      var line = LINES[i], marks = 0, blanks = [];
+      for (j = 0; j < 3; j++) { if (b[line[j]] === mark) marks++; if (!b[line[j]]) blanks.push(line[j]); }
+      if (marks === 2 && blanks.length === 1) return blanks[0];
+    }
+    if (empty.length === 0) return -1;
+    if (!b[4]) return 4;
+    var corners = [0, 2, 6, 8].filter(function (x) { return !b[x]; });
+    if (corners.length) return corners[Math.floor(Math.random() * corners.length)];
+    return empty[Math.floor(Math.random() * empty.length)];
+  }
+  function xSvg() { return '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M10 10l20 20M30 10L10 30" stroke="#ff5d8f" stroke-width="6" stroke-linecap="round" fill="none"/></svg>'; }
+  function oSvg() { return '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#3fa9f5" stroke-width="6"/></svg>'; }
+  function renderXo() {
+    var line = winLine(board), full = board.every(function (c) { return c !== null; });
+    var over = Boolean(line) || full, html = '';
+    for (var i = 0; i < 9; i++) {
+      var cell = board[i], inLine = line && line.indexOf(i) !== -1;
+      var label = cell === 'X' ? 'إكس' : cell === 'O' ? 'دايرة' : 'مربع ' + (i + 1) + ' فاضي';
+      html += '<button type="button" class="xocell' + (inLine ? ' is-win' : '') + '" data-cell="' + i + '" aria-label="' + label + '"' +
+        (over || cell ? ' disabled' : '') + '>' + (cell === 'X' ? xSvg() : cell === 'O' ? oSvg() : '') + '</button>';
+    }
+    $('xo-board').innerHTML = html;
+    $('xo-you').textContent = tally.you;
+    $('xo-cpu').textContent = tally.cpu;
+    $('xo-draw').textContent = tally.draw;
+    $('xo-status').textContent = line ? (board[line[0]] === 'X' ? 'كسبت الجولة! 🎉' : 'الكمبيوتر كسب المرة دي') : full ? 'تعادل' : turn === 'you' ? 'دورك: إنت الإكس' : 'الكمبيوتر بيلعب…';
+    if (over && !xoCounted) {
+      xoCounted = true;
+      if (line && board[line[0]] === 'X') { tally.you++; record('xo', tally.you); }
+      else if (line && board[line[0]] === 'O') tally.cpu++;
+      else tally.draw++;
+      renderXo();
+    }
+    if (!over) xoCounted = false;
+  }
+  $('xo-board').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-cell]');
+    if (!btn) return;
+    var i = Number(btn.getAttribute('data-cell'));
+    if (turn !== 'you' || board[i] || winLine(board)) return;
+    board[i] = 'X';
+    turn = 'cpu';
+    renderXo();
+    if (winLine(board) || board.every(function (c) { return c !== null; })) return;
+    window.setTimeout(function () {
+      var index = findMove(board, 'O');
+      if (index >= 0) board[index] = 'O';
+      turn = 'you';
+      renderXo();
+    }, 420);
+  });
+  $('xo-restart').addEventListener('click', function () {
+    board = [null, null, null, null, null, null, null, null, null];
+    turn = 'you'; xoCounted = false;
+    renderXo();
+  });
+
+  /* ---------------- quick maths ---------------- */
+  var mathRound = null, mathPhase = 'idle', mathScore = 0, mathTime = 30, mathTick = null, mathWrong = null, mathFlash = null;
+
+  function makeMathRound() {
+    var plus = Math.random() < 0.5;
+    var a = 2 + Math.floor(Math.random() * 9);
+    var b = plus ? 2 + Math.floor(Math.random() * 9) : 1 + Math.floor(Math.random() * (a - 1));
+    var answer = plus ? a + b : a - b;
+    var values = [answer];
+    while (values.length < 4) {
+      var delta = 1 + Math.floor(Math.random() * 4);
+      var candidate = Math.random() < 0.5 ? answer - delta : answer + delta;
+      if (candidate >= 0 && values.indexOf(candidate) === -1) values.push(candidate);
+    }
+    return { a: a, b: b, plus: plus, answer: answer, options: shuffle(values) };
+  }
+  function renderMath() {
+    $('math-score').textContent = mathScore;
+    $('math-time').textContent = mathTime;
+    $('math-question').textContent = mathRound ? mathRound.a + ' ' + (mathRound.plus ? '+' : '−') + ' ' + mathRound.b + ' = ؟' : '؟';
+    var html = '';
+    if (mathRound) {
+      for (var i = 0; i < mathRound.options.length; i++) {
+        var v = mathRound.options[i];
+        html += '<button type="button" class="option' + (mathWrong === v ? ' is-wrong' : '') + '" data-answer="' + v + '">' + v + '</button>';
+      }
+    }
+    $('math-options').innerHTML = html;
+    $('math-result').hidden = mathPhase !== 'over';
+    if (mathPhase === 'over') $('math-result-title').textContent = 'خلص الوقت. جبت ' + mathScore + ' نقطة';
+    $('math-start').textContent = mathPhase === 'idle' ? 'ابدأ اللعب' : mathPhase === 'playing' ? 'ابدأ من الأول' : 'العب تاني';
+  }
+  function stopMath() { if (mathTick) { window.clearInterval(mathTick); mathTick = null; } if (mathFlash) { window.clearTimeout(mathFlash); mathFlash = null; } }
+  STOPS.push(stopMath);
+  function startMath() {
+    stopMath();
+    mathRound = makeMathRound(); mathScore = 0; mathTime = 30; mathWrong = null; mathPhase = 'playing';
+    mathTick = window.setInterval(function () {
+      mathTime = mathTime > 0 ? mathTime - 1 : 0;
+      if (mathTime === 0) { mathPhase = 'over'; stopMath(); record('math', mathScore); }
+      renderMath();
+    }, 1000);
+    renderMath();
+  }
+  $('math-options').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-answer]');
+    if (!btn || mathPhase !== 'playing' || !mathRound) return;
+    var value = Number(btn.getAttribute('data-answer'));
+    if (value === mathRound.answer) {
+      mathScore++;
+      mathRound = makeMathRound();
+      mathWrong = null;
+      renderMath();
+      return;
+    }
+    mathWrong = value;
+    if (mathFlash) window.clearTimeout(mathFlash);
+    mathFlash = window.setTimeout(function () { mathWrong = null; renderMath(); }, 500);
+    renderMath();
+  });
+  $('math-start').addEventListener('click', startMath);
+
+  /* ---------------- colour hunter ---------------- */
+  var PALETTE = [
+    { name: 'أحمر', hex: '#e63946' },
+    { name: 'أزرق', hex: '#3fa9f5' },
+    { name: 'أخضر', hex: '#3fbf5f' },
+    { name: 'أصفر', hex: '#ffcc33' }
+  ];
+  var CELLS = 16, cells = [], target = 0, colPhase = 'idle', colScore = 0, colTime = 30, colTick = null, colMiss = null, colFlash = null;
+
+  function makeCells() {
+    var list = [];
+    for (var i = 0; i < CELLS; i++) list.push(Math.floor(Math.random() * PALETTE.length));
+    return list;
+  }
+  function renderColors() {
+    $('colors-score').textContent = colScore;
+    $('colors-time').textContent = colTime;
+    $('colors-dot').style.background = PALETTE[target].hex;
+    $('colors-name').textContent = PALETTE[target].name;
+    var html = '';
+    for (var i = 0; i < cells.length; i++) {
+      html += '<button type="button" class="balloon' + (colMiss === i ? ' is-miss' : '') + '" data-cell="' + i +
+        '" style="background-color:' + PALETTE[cells[i]].hex + '" aria-label="بالون ' + PALETTE[cells[i]].name + '"></button>';
+    }
+    $('colors-board').innerHTML = html;
+    $('colors-result').hidden = colPhase !== 'over';
+    if (colPhase === 'over') $('colors-result-title').textContent = 'خلص الوقت. جبت ' + colScore + ' نقطة';
+    $('colors-start').textContent = colPhase === 'idle' ? 'ابدأ اللعب' : colPhase === 'playing' ? 'ابدأ من الأول' : 'العب تاني';
+  }
+  function stopColors() { if (colTick) { window.clearInterval(colTick); colTick = null; } if (colFlash) { window.clearTimeout(colFlash); colFlash = null; } }
+  STOPS.push(stopColors);
+  function startColors() {
+    stopColors();
+    cells = makeCells(); target = Math.floor(Math.random() * PALETTE.length);
+    colScore = 0; colTime = 30; colMiss = null; colPhase = 'playing';
+    colTick = window.setInterval(function () {
+      colTime = colTime > 0 ? colTime - 1 : 0;
+      if (colTime === 0) { colPhase = 'over'; stopColors(); record('colors', colScore); }
+      renderColors();
+    }, 1000);
+    renderColors();
+  }
+  $('colors-board').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-cell]');
+    if (!btn || colPhase !== 'playing') return;
+    var index = Number(btn.getAttribute('data-cell'));
+    if (cells[index] !== target) {
+      colScore = Math.max(0, colScore - 1);
+      colMiss = index;
+      if (colFlash) window.clearTimeout(colFlash);
+      colFlash = window.setTimeout(function () { colMiss = null; renderColors(); }, 400);
+      renderColors();
+      return;
+    }
+    colScore++;
+    var choices = [0, 1, 2, 3].filter(function (i) { return i !== target; });
+    cells[index] = choices[Math.floor(Math.random() * choices.length)];
+    renderColors();
+  });
+  $('colors-start').addEventListener('click', startColors);
+
+  /* ---------------- maze ---------------- */
+  var maze = { n: 5, cells: [], pos: 0, level: 1, best: 1 };
+
+  function genMaze(n) {
+    var list = [], i;
+    for (i = 0; i < n * n; i++) list.push({ n: 1, e: 1, s: 1, w: 1, seen: false });
+    var stack = [0];
+    list[0].seen = true;
+    while (stack.length) {
+      var cur = stack[stack.length - 1];
+      var r = Math.floor(cur / n), c = cur % n, options = [];
+      if (r > 0 && !list[cur - n].seen) options.push([cur - n, 'n', 's']);
+      if (c < n - 1 && !list[cur + 1].seen) options.push([cur + 1, 'e', 'w']);
+      if (r < n - 1 && !list[cur + n].seen) options.push([cur + n, 's', 'n']);
+      if (c > 0 && !list[cur - 1].seen) options.push([cur - 1, 'w', 'e']);
+      if (!options.length) { stack.pop(); continue; }
+      var pick = options[Math.floor(Math.random() * options.length)];
+      list[cur][pick[1]] = 0;
+      list[pick[0]][pick[2]] = 0;
+      list[pick[0]].seen = true;
+      stack.push(pick[0]);
+    }
+    return list;
+  }
+  function renderMaze() {
+    var html = '', total = maze.n * maze.n, goal = total - 1;
+    for (var i = 0; i < total; i++) {
+      var c = maze.cells[i];
+      var style = 'border-top-width:' + (c.n ? 4 : 0) + 'px;border-right-width:' + (c.e ? 4 : 0) +
+        'px;border-bottom-width:' + (c.s ? 4 : 0) + 'px;border-left-width:' + (c.w ? 4 : 0) + 'px;';
+      var mark = i === maze.pos ? '🐭' : i === goal ? '🧀' : '';
+      html += '<div class="mcell" style="' + style + '">' + mark + '</div>';
+    }
+    var boardEl = $('maze-board');
+    boardEl.style.gridTemplateColumns = 'repeat(' + maze.n + ', minmax(0, 1fr))';
+    boardEl.innerHTML = html;
+    $('maze-level').textContent = maze.level;
+    $('maze-best').textContent = maze.best;
+  }
+  function newMaze(level) {
+    maze.level = level;
+    maze.n = Math.min(5 + Math.floor((level - 1) / 1), 8);
+    maze.cells = genMaze(maze.n);
+    maze.pos = 0;
+    renderMaze();
+  }
+  function mazeFocus() { renderMaze(); }
+  function moveMaze(dir) {
+    var map = { up: ['n', -maze.n], down: ['s', maze.n], left: ['w', -1], right: ['e', 1] };
+    var step = map[dir];
+    if (!step) return;
+    if (maze.cells[maze.pos][step[0]]) return;
+    var next = maze.pos + step[1];
+    if (next < 0 || next >= maze.cells.length) return;
+    maze.pos = next;
+    var goal = maze.cells.length - 1;
+    if (maze.pos === goal) {
+      var cleared = maze.level;
+      if (cleared >= maze.best) { maze.best = cleared + 1; record('maze', maze.best); }
+      newMaze(cleared + 1);
+      $('maze-result').hidden = false;
+      $('maze-result-title').textContent = 'برافو! خلصت المستوى ' + cleared + ' 🎉';
+      return;
+    }
+    renderMaze();
+  }
+  $('maze-pad').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-dir]');
+    if (btn) moveMaze(btn.getAttribute('data-dir'));
+  });
+  $('maze-reset').addEventListener('click', function () {
+    $('maze-result').hidden = true;
+    newMaze(maze.level);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (VIEWS[(location.hash || '').replace(/^#\/?/, '').replace(/\/$/, '')] !== 'view-maze') return;
+    var keyMap = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
+    if (keyMap[e.key]) { e.preventDefault(); moveMaze(keyMap[e.key]); }
+  });
+
+  /* ---------------- letter and word ---------------- */
+  var LETTER_WORDS = [
+    { l: 'أ', items: [['أسد', '🦁'], ['أرنب', '🐰'], ['أناناس', '🍍']] },
+    { l: 'ب', items: [['بطة', '🦆'], ['برتقال', '🍊'], ['بيت', '🏠']] },
+    { l: 'ت', items: [['تفاح', '🍎'], ['تمساح', '🐊'], ['تاج', '👑']] },
+    { l: 'ج', items: [['جمل', '🐪'], ['جزرة', '🥕'], ['جبنة', '🧀']] },
+    { l: 'د', items: [['دب', '🐻'], ['ديك', '🐓'], ['دلفين', '🐬']] },
+    { l: 'س', items: [['سمكة', '🐟'], ['سيارة', '🚗'], ['ساعة', '⌚']] },
+    { l: 'ف', items: [['فيل', '🐘'], ['فراولة', '🍓'], ['فراشة', '🦋']] },
+    { l: 'ق', items: [['قمر', '🌙'], ['قلم', '✏️'], ['قطة', '🐱']] },
+    { l: 'ك', items: [['كلب', '🐶'], ['كتاب', '📖'], ['كرة', '⚽']] },
+    { l: 'ن', items: [['نحلة', '🐝'], ['نجمة', '⭐'], ['نمر', '🐯']] },
+    { l: 'ع', items: [['عصفور', '🐦'], ['عنب', '🍇'], ['عين', '👁️']] },
+    { l: 'م', items: [['موز', '🍌'], ['مفتاح', '🔑'], ['مظلة', '☂️']] }
+  ];
+  var letRound = null, letPhase = 'idle', letScore = 0, letTime = 30, letTick = null, letWrong = null, letFlash = null;
+
+  function makeLetterRound() {
+    var li = Math.floor(Math.random() * LETTER_WORDS.length);
+    var group = LETTER_WORDS[li];
+    var correct = group.items[Math.floor(Math.random() * group.items.length)];
+    var decoys = [];
+    var pool = [];
+    for (var i = 0; i < LETTER_WORDS.length; i++) {
+      if (i === li) continue;
+      for (var j = 0; j < LETTER_WORDS[i].items.length; j++) pool.push(LETTER_WORDS[i].items[j]);
+    }
+    shuffle(pool);
+    for (var k = 0; k < pool.length && decoys.length < 2; k++) decoys.push(pool[k]);
+    return { letter: group.l, correct: correct, options: shuffle([correct].concat(decoys)) };
+  }
+  function renderLetters() {
+    $('letters-score').textContent = letScore;
+    $('letters-time').textContent = letTime;
+    $('letters-letter').textContent = letRound ? letRound.letter : '؟';
+    var html = '';
+    if (letRound) {
+      for (var i = 0; i < letRound.options.length; i++) {
+        var item = letRound.options[i];
+        html += '<button type="button" class="letteropt' + (letWrong === item[0] ? ' is-wrong' : '') + '" data-word="' + item[0] +
+          '" aria-label="' + item[0] + '"><span class="em">' + item[1] + '</span><span class="wd">' + item[0] + '</span></button>';
+      }
+    }
+    $('letters-board').innerHTML = html;
+    $('letters-result').hidden = letPhase !== 'over';
+    if (letPhase === 'over') $('letters-result-title').textContent = 'خلص الوقت. جبت ' + letScore + ' نقطة';
+    $('letters-start').textContent = letPhase === 'idle' ? 'ابدأ اللعب' : letPhase === 'playing' ? 'ابدأ من الأول' : 'العب تاني';
+  }
+  function stopLetters() { if (letTick) { window.clearInterval(letTick); letTick = null; } if (letFlash) { window.clearTimeout(letFlash); letFlash = null; } }
+  STOPS.push(stopLetters);
+  function startLetters() {
+    stopLetters();
+    letRound = makeLetterRound(); letScore = 0; letTime = 30; letWrong = null; letPhase = 'playing';
+    letTick = window.setInterval(function () {
+      letTime = letTime > 0 ? letTime - 1 : 0;
+      if (letTime === 0) { letPhase = 'over'; stopLetters(); record('letters', letScore); }
+      renderLetters();
+    }, 1000);
+    renderLetters();
+  }
+  $('letters-board').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-word]');
+    if (!btn || letPhase !== 'playing' || !letRound) return;
+    var word = btn.getAttribute('data-word');
+    if (word === letRound.correct[0]) {
+      letScore++;
+      letRound = makeLetterRound();
+      letWrong = null;
+      renderLetters();
+      return;
+    }
+    letWrong = word;
+    if (letFlash) window.clearTimeout(letFlash);
+    letFlash = window.setTimeout(function () { letWrong = null; renderLetters(); }, 550);
+    renderLetters();
+  });
+  $('letters-start').addEventListener('click', startLetters);
+
+  /* ---------------- colouring ---------------- */
+  var PAINTS = ['#e63946', '#ff8a3d', '#ffcc33', '#3fbf5f', '#3fa9f5', '#9b6ef3', '#ff5d8f', '#8d5524'];
+  var paintColor = PAINTS[0];
+
+  function renderSwatches() {
+    var html = '';
+    for (var i = 0; i < PAINTS.length; i++) {
+      html += '<button type="button" class="swatch' + (PAINTS[i] === paintColor ? ' is-on' : '') + '" data-color="' + PAINTS[i] +
+        '" style="background-color:' + PAINTS[i] + '" aria-label="لون ' + (i + 1) + '"></button>';
+    }
+    $('paint-swatches').innerHTML = html;
+  }
+  $('paint-swatches').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-color]');
+    if (!btn) return;
+    paintColor = btn.getAttribute('data-color');
+    renderSwatches();
+  });
+  $('paint-svg').addEventListener('click', function (e) {
+    var region = e.target.closest('.paint-region');
+    if (!region) return;
+    region.style.fill = paintColor;
+  });
+  $('paint-clear').addEventListener('click', function () {
+    var regions = document.querySelectorAll('.paint-region');
+    for (var i = 0; i < regions.length; i++) regions[i].style.fill = '';
+  });
+
+  /* ---------------- boot ---------------- */
+  renderHub();
+  memReset();
+  renderMole();
+  renderXo();
+  renderMath();
+  renderColors();
+  newMaze(1);
+  renderLetters();
+  renderSwatches();
+  route();
+})();
+</script>
+</body>
+</html>
